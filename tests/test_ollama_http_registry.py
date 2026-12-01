@@ -231,6 +231,7 @@ def test_gemma3_vision_is_discoverable_in_catalog(
     ("capabilities", "modality"),
     [
         (["completion"], "text->text"),
+        (["completion", "thinking"], "text->text"),
         (["vision"], "text+image->text"),
         ([], None),
         (None, None),
@@ -246,9 +247,11 @@ def test_modality_uses_only_explicit_valid_capabilities(
     transport = _Transport(show_result={"capabilities": capabilities})
     monkeypatch.setattr(module.urllib.request, "urlopen", transport)
 
-    entry = _catalog_entry(OllamaHttpRegistry(ENDPOINT).list_models()[0])
+    desc = OllamaHttpRegistry(ENDPOINT).list_models()[0]
+    entry = _catalog_entry(desc)
 
     assert entry.modality == modality
+    assert bool(desc.params.get("native_thinking")) == (capabilities == ["completion", "thinking"])
     assert entry.supports_images == ("image" in modality if modality else None)
     assert entry.context_length is None
 

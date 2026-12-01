@@ -1239,8 +1239,12 @@ async def test_reasoning_deltas_are_guarded_in_the_stream(monkeypatch) -> None:
 
 
 @pytest.mark.asyncio
-async def test_a_stream_deny_on_reasoning_terminates_the_stream(monkeypatch) -> None:
-    adapter = _StubAdapter(text="fine", reasoning=PLANTED_SECRET)
+@pytest.mark.parametrize("native_channel", [True, False])
+async def test_a_stream_deny_on_reasoning_terminates_the_stream(monkeypatch, native_channel) -> None:
+    adapter = (
+        _ShapedAdapter([StreamChunk(text="", reasoning_content=PLANTED_SECRET)])
+        if native_channel else _StubAdapter(text="fine", reasoning=PLANTED_SECRET)
+    )
     _install(monkeypatch, _static(_response(verdict="deny", reasonCode="secret_dlp_blocked")))
 
     events = await _collect_stream(adapter)
