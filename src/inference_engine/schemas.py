@@ -16,6 +16,7 @@ from pydantic import (
     model_validator,
 )
 
+from .config import settings
 from .model_evidence import WorkloadEvaluation
 from .registry.artifact import ArtifactIdentity
 
@@ -244,13 +245,40 @@ class RequestMetadata(BaseModel):
     intent: IntentMetadata | None = None
 
 
+TextTask = Literal["chat", "coding", "reasoning", "classification"]
+ImageTask = Literal["vision", "ocr"]
+RetrievalTask = Literal["english", "multilingual"]
+
+
+def _generation_default(data: dict) -> str:
+    """Pydantic calls this only for an omitted model, after validating task and messages."""
+    task = data.get("task")
+    if task is None:
+        has_image = any(
+            isinstance(part, ChatImageUrlContentPart)
+            for message in data.get("messages", ())
+            if isinstance(message.content, list)
+            for part in message.content
+        )
+        task = "vision" if has_image else "chat"
+    return getattr(settings, f"default_{task}_model")
+
+
 class ChatCompletionRequest(BaseModel):
-    model: str
     messages: list[ChatMessage]
+    task: TextTask | ImageTask | None = Field(
+        default=None, description="Select a configured default. Omit for automatic text/image selection."
+    )
+    model: str = Field(default_factory=_generation_default)
     temperature: float | None = Field(default=0.7, ge=0.0, le=2.0)
     top_p: float | None = Field(default=0.95, ge=0.0, le=1.0)
     top_k: int | None = Field(default=40, ge=0)
-    max_tokens: int | None = Field(default=512, ge=1)
+    max_tokens: int | None = Field(
+        default_factory=lambda data: (
+            settings.default_reasoning_max_tokens if data.get("task") == "reasoning" else 512
+        ),
+        ge=1,
+    )
     # OpenAI renamed ``max_tokens`` to ``max_completion_tokens`` for chat. Both
     # are accepted; ``_merge_max_tokens`` below collapses them so the rest of
     # the engine keeps reading ``max_tokens``. The onion-python-sdk model
@@ -341,8 +369,8 @@ class ChatCompletionRequest(BaseModel):
         """Collapse ``max_completion_tokens`` onto ``max_tokens``.
 
         The newer name wins when both are sent — a client that knows the modern
-        field is expressing the more deliberate intent. ``max_tokens`` keeps its
-        512 default, so callers that send neither are unaffected.
+        field is expressing the more deliberate intent. Omitting both keeps the
+        output allowance for the selected task.
         """
         if self.max_completion_tokens is not None:
             self.max_tokens = self.max_completion_tokens
@@ -512,12 +540,18 @@ class CompletionRequest(BaseModel):
     text-in-text-out generation).
     """
 
-    model: str
+    task: TextTask | None = None
+    model: str = Field(default_factory=_generation_default)
     prompt: str | list[str]
     temperature: float | None = Field(default=0.7, ge=0.0, le=2.0)
     top_p: float | None = Field(default=0.95, ge=0.0, le=1.0)
     top_k: int | None = Field(default=40, ge=0)
-    max_tokens: int | None = Field(default=128, ge=1)
+    max_tokens: int | None = Field(
+        default_factory=lambda data: (
+            settings.default_reasoning_max_tokens if data.get("task") == "reasoning" else 128
+        ),
+        ge=1,
+    )
     stop: list[str] | str | None = None
     seed: int | None = None
     frequency_penalty: float | None = Field(default=None, ge=-2.0, le=2.0)
@@ -560,7 +594,11 @@ class CompletionResponse(BaseModel):
 
 
 class EmbeddingRequest(BaseModel):
-    model: str
+    task: RetrievalTask = "english"
+    model: str = Field(default_factory=lambda data: (
+        settings.default_multilingual_embedding_model if data.get("task") == "multilingual"
+        else settings.default_embedding_model
+    ))
     # OpenAI accepts a single string or a list of strings — we normalise to
     # list[str] in the route handler.
     input: str | list[str]
@@ -600,7 +638,11 @@ class RerankRequest(BaseModel):
     GGUF (bge / nomic / e5) into the model store for production retrieval.
     """
 
-    model: str
+    task: RetrievalTask = "english"
+    model: str = Field(default_factory=lambda data: (
+        settings.default_multilingual_rerank_model if data.get("task") == "multilingual"
+        else settings.default_rerank_model
+    ))
     query: str
     documents: list[str] = Field(..., min_length=1)
     top_n: int | None = Field(default=None, ge=1, description="Truncate to top N results; None = return all.")
@@ -638,7 +680,7 @@ class TokenizeRequest(BaseModel):
     model's real context window before paying for a rejected generation.
     """
 
-    model: str
+    model: str = Field(default_factory=lambda: settings.default_tokenizer_model)
     prompt: str | None = None
     messages: list[ChatMessage] | None = None
     add_special_tokens: bool = True
@@ -658,7 +700,7 @@ class TokenizeResponse(BaseModel):
 
 
 class DetokenizeRequest(BaseModel):
-    model: str
+    model: str = Field(default_factory=lambda: settings.default_tokenizer_model)
     tokens: list[int]
 
 
@@ -849,7 +891,8 @@ class ResponsesTextConfig(BaseModel):
 
 
 class ResponsesRequest(BaseModel):
-    model: str
+    task: TextTask | None = None
+    model: str = Field(default_factory=_generation_default)
     input: str | list[ResponsesInputMessage]
     # Prepended as a system turn. OpenAI documents this as replacing prior
     # instructions when continuing a stored response; with no stored state

@@ -8,15 +8,18 @@ import wave
 from bisect import bisect_right
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 from starlette.requests import ClientDisconnect
 
 from .auth import load_keys, require_identity
-from .config import settings
+from .config import Settings, settings
 
 MODEL_ID = "Systran/faster-whisper-small"
 MODEL_REVISION = "536b0662742c02347bc0e980a01041f333bce120"
@@ -25,6 +28,23 @@ DIARIZATION_REVISION = "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee"
 SAMPLE_RATE = 16_000
 MAX_SECONDS = 600
 MAX_REQUEST_BYTES = SAMPLE_RATE * 2 * MAX_SECONDS + 64 * 1024
+
+
+class SpeechSettings(BaseSettings):
+    model_config = Settings.model_config
+
+    default_transcription_model: str = MODEL_ID
+    speech_model_revisions: dict[str, Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]] = {
+        MODEL_ID: MODEL_REVISION
+    }
+
+    @model_validator(mode="after")
+    def validate_default(self):
+        if self.default_transcription_model not in self.speech_model_revisions:
+            raise ValueError(
+                "DEFAULT_TRANSCRIPTION_MODEL must be present in SPEECH_MODEL_REVISIONS"
+            )
+        return self
 
 
 def read_pcm(file):
@@ -67,18 +87,33 @@ def label_words(segments, turns):
 
 
 class SpeechWorker:
-    def __init__(self, whisper, diarizer=None):
+    def __init__(self, whisper, diarizer=None, *, config: SpeechSettings | None = None):
         self.whisper = whisper
         self.diarizer = diarizer
+        self.config = config or SpeechSettings()
+        self.model_id = self.config.default_transcription_model
 
-    def transcribe(self, file, language, diarize):
+    def transcribe(self, file, language, diarize, model_id=None):
         import numpy as np
 
+        if model_id is None:
+            model_id = self.config.default_transcription_model
         waveform = np.frombuffer(read_pcm(file), dtype="<i2").astype(np.float32) / 32768
-        if language is not None and language not in self.whisper.supported_languages:
-            raise HTTPException(422, "unsupported language code")
         if diarize and self.diarizer is None:
             raise HTTPException(503, "speaker diarization is not configured")
+        revision = self.config.speech_model_revisions[model_id]
+        if model_id != self.model_id:
+            # The request lock covers both the switch and transcription. Free the old
+            # recognizer first; a failed load leaves the next request free to retry.
+            self.whisper = None
+            self.model_id = None
+            try:
+                self.whisper = load_whisper(model_id, revision)
+            except (OSError, ValueError, RuntimeError) as exc:
+                raise HTTPException(503, "configured transcription model is unavailable") from exc
+            self.model_id = model_id
+        if language is not None and language not in self.whisper.supported_languages:
+            raise HTTPException(422, "unsupported language code")
         iterator, info = self.whisper.transcribe(
             waveform, language=language, word_timestamps=True, beam_size=5
         )
@@ -95,8 +130,8 @@ class SpeechWorker:
             for seg in iterator
         ]
         result = {
-            "model": MODEL_ID,
-            "revision": MODEL_REVISION,
+            "model": model_id,
+            "revision": revision,
             "language": info.language,
             "duration": len(waveform) / SAMPLE_RATE,
             "text": "".join(seg["text"] for seg in segments).strip(),
@@ -121,26 +156,32 @@ class SpeechWorker:
         return result
 
 
+def load_whisper(model_id, revision):
+    from faster_whisper import WhisperModel
+    from huggingface_hub import snapshot_download
+
+    path = Path(snapshot_download(model_id, revision=revision, local_files_only=True))
+    if not all(
+        (path / name).is_file() for name in ("model.bin", "tokenizer.json", "config.json")
+    ) or not any(f.is_file() for f in path.glob("vocabulary.*")):
+        raise ValueError(f"missing files in the pinned CTranslate2 snapshot for {model_id}")
+    return WhisperModel(str(path), device="cpu", compute_type="int8", local_files_only=True)
+
+
 def load_worker():
     # These flags must precede imports of pyannote and huggingface_hub.
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["PYANNOTE_METRICS_ENABLED"] = "0"
-    from faster_whisper import WhisperModel
-
-    from huggingface_hub import snapshot_download
-
-    path = Path(snapshot_download(MODEL_ID, revision=MODEL_REVISION, local_files_only=True))
-    if not all(
-        (path / name).is_file()
-        for name in ("model.bin", "tokenizer.json", "config.json", "vocabulary.txt")
-    ):
-        raise ValueError("the local cache must contain the complete pinned CTranslate2 snapshot")
-    whisper = WhisperModel(str(path), device="cpu", compute_type="int8", local_files_only=True)
+    config = SpeechSettings()
+    default_id = config.default_transcription_model
+    whisper = load_whisper(default_id, config.speech_model_revisions[default_id])
     diarizer = None
     diarization_setting = os.environ.get("SPEECH_DIARIZATION", "false").lower()
     if diarization_setting not in {"true", "false"}:
         raise ValueError("SPEECH_DIARIZATION must be true or false")
     if diarization_setting == "true":
+        from huggingface_hub import snapshot_download
+
         diarizer_dir = snapshot_download(
             DIARIZATION_ID, revision=DIARIZATION_REVISION, local_files_only=True
         )
@@ -151,7 +192,7 @@ def load_worker():
         diarizer = Pipeline.from_pretrained(Path(diarizer_dir))
         if diarizer is None:
             raise ValueError("unable to load local speaker diarization pipeline")
-    return SpeechWorker(whisper, diarizer)
+    return SpeechWorker(whisper, diarizer, config=config)
 
 
 @asynccontextmanager
@@ -223,8 +264,10 @@ async def transcribe(request: Request):
                 raise HTTPException(422, "unexpected multipart field")
             if len(form.multi_items()) != len(form):
                 raise HTTPException(422, "duplicate multipart field")
-            if form.get("model") != MODEL_ID:
-                raise HTTPException(422, f"expected model {MODEL_ID}")
+            worker = request.app.state.worker
+            model = form.get("model", worker.config.default_transcription_model)
+            if not isinstance(model, str) or model not in worker.config.speech_model_revisions:
+                raise HTTPException(422, "unknown transcription model")
             file = form.get("file")
             if not isinstance(file, UploadFile):
                 raise HTTPException(422, "expected WAV upload in the file field")
@@ -236,7 +279,7 @@ async def transcribe(request: Request):
             if diarize == "true" and response_format != "verbose_json":
                 raise HTTPException(422, "diarization requires response_format=verbose_json")
             result = await run_in_threadpool(
-                request.app.state.worker.transcribe, file.file, language, diarize == "true"
+                worker.transcribe, file.file, language, diarize == "true", model
             )
             return result if response_format == "verbose_json" else {"text": result["text"]}
         finally:

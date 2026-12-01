@@ -1,4 +1,5 @@
 import io
+import json
 import sys
 import wave
 from types import SimpleNamespace
@@ -67,14 +68,80 @@ def test_word_labels_from_local_diarizer(monkeypatch):
         ),
     )
     worker = speech.SpeechWorker(Recognizer(), diarizer=diarizer)
-    result = worker.transcribe(io.BytesIO(sample()), "en", True)
+    result = worker.transcribe(io.BytesIO(sample()), "en", True, speech.MODEL_ID)
     assert result["text"] == "hi"
     assert result["speaker_turns"] == [{"speaker": "SPEAKER_00", "start": 0, "end": 0.01}]
     assert result["segments"][0]["words"][0]["speaker"] == "SPEAKER_00"
     worker.diarizer = None
     with pytest.raises(HTTPException) as exc:
-        worker.transcribe(io.BytesIO(sample()), "en", True)
+        worker.transcribe(io.BytesIO(sample()), "en", True, speech.MODEL_ID)
     assert exc.value.status_code == 503
+
+
+def test_model_switch_uses_pinned_build_and_recovers_from_failed_load(monkeypatch):
+    other = "fixture/alternate-whisper"
+    revision = "a" * 40
+    config = speech.SpeechSettings(
+        default_transcription_model=speech.MODEL_ID,
+        speech_model_revisions={speech.MODEL_ID: speech.MODEL_REVISION, other: revision},
+    )
+    recognizer = SimpleNamespace(
+        supported_languages=["en"],
+        transcribe=lambda *args, **kwargs: ([], SimpleNamespace(language="en")),
+    )
+    worker = speech.SpeechWorker(recognizer, config=config)
+    loads = []
+
+    def load(model_id, pin):
+        assert worker.whisper is None
+        loads.append((model_id, pin))
+        if len(loads) == 1:
+            raise FileNotFoundError("local cache miss")
+        return recognizer
+
+    monkeypatch.setattr(speech, "load_whisper", load)
+    with pytest.raises(HTTPException) as exc:
+        worker.transcribe(io.BytesIO(sample()), "en", False, other)
+    assert exc.value.status_code == 503
+    for model in [speech.MODEL_ID, other, other]:
+        result = worker.transcribe(io.BytesIO(sample()), "en", False, model)
+        assert (result["model"], result["revision"]) == (
+            model,
+            config.speech_model_revisions[model],
+        )
+    assert loads == [(other, revision), (speech.MODEL_ID, speech.MODEL_REVISION), (other, revision)]
+
+
+def test_transcription_default_requires_pinned_configured_id(monkeypatch):
+    from pydantic import ValidationError
+
+    monkeypatch.setenv("DEFAULT_TRANSCRIPTION_MODEL", "fixture/alternate")
+    with pytest.raises(ValidationError, match="must be present"):
+        speech.SpeechSettings()
+    monkeypatch.setenv("SPEECH_MODEL_REVISIONS", json.dumps({"fixture/alternate": "main"}))
+    with pytest.raises(ValidationError, match="pattern"):
+        speech.SpeechSettings()
+
+
+@pytest.mark.parametrize("vocabulary", ["vocabulary.txt", "vocabulary.json"])
+def test_load_whisper_uses_offline_pinned_ct2_files(monkeypatch, tmp_path, vocabulary):
+    for name in ("config.json", "model.bin", "tokenizer.json", vocabulary):
+        (tmp_path / name).touch()
+
+    def snapshot(repo, *, revision, local_files_only):
+        assert (repo, revision, local_files_only) == ("fixture/asr", "b" * 40, True)
+        return tmp_path
+
+    def recognizer(path, **options):
+        assert path == str(tmp_path)
+        assert options == {"device": "cpu", "compute_type": "int8", "local_files_only": True}
+        return "loaded"
+
+    import huggingface_hub
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", snapshot)
+    monkeypatch.setitem(sys.modules, "faster_whisper", SimpleNamespace(WhisperModel=recognizer))
+    assert speech.load_whisper("fixture/asr", "b" * 40) == "loaded"
 
 
 def test_worker_rejects_disabled_auth(monkeypatch):
@@ -131,12 +198,21 @@ def test_transcription_upload(monkeypatch, tmp_path):
     for name in ("_keys_by_value", "_keys_digest", "_keys_loaded"):
         monkeypatch.setattr(auth, name, getattr(auth, name))
 
+    other = "fixture/alternate"
+    monkeypatch.setenv("DEFAULT_TRANSCRIPTION_MODEL", other)
+    monkeypatch.setenv(
+        "SPEECH_MODEL_REVISIONS",
+        json.dumps({speech.MODEL_ID: speech.MODEL_REVISION, other: "b" * 40}),
+    )
+
     class Worker:
-        def transcribe(self, file, language, diarize):
+        config = speech.SpeechSettings()
+
+        def transcribe(self, file, language, diarize, model_id):
             assert speech.read_pcm(file) == b"\0\0" * 160
             assert language == "en"
             assert diarize is False
-            return {"text": "local transcription", "segments": []}
+            return {"text": "local transcription", "segments": [], "model": model_id}
 
     monkeypatch.setattr(speech, "load_worker", Worker)
     with TestClient(speech.app) as client:
@@ -150,6 +226,13 @@ def test_transcription_upload(monkeypatch, tmp_path):
         verbose = client.post(url, data={**data, "response_format": "verbose_json"}, files=files)
         assert verbose.status_code == 200
         assert verbose.json()["segments"] == []
+        assert verbose.json()["model"] == speech.MODEL_ID
+        omitted = client.post(
+            url, data={"language": "en", "response_format": "verbose_json"}, files=files
+        )
+        assert omitted.json()["model"] == other
+        for invalid in ["", "absent"]:
+            assert client.post(url, data={**data, "model": invalid}, files=files).status_code == 422
         assert client.post(url, json={}).status_code == 415
         monkeypatch.setattr(speech, "MAX_REQUEST_BYTES", 100)
         assert client.post(url, data=data, files=files).status_code == 413

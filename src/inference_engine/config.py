@@ -1,11 +1,14 @@
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 CERTIFIED_MODEL_WORKLOAD_SURFACE = "onion-model-plane-workload-v1"
+
+
+TaskModelId = Annotated[str, Field(min_length=1, pattern=r"^\S+$")]
 
 
 class Settings(BaseSettings):
@@ -183,7 +186,19 @@ class Settings(BaseSettings):
         default=True,
         description="When the same qualified name is in both registries, prefer MLX.",
     )
-    default_model: str = Field(default="llama3.2:3b")
+    default_model: str = Field(default="llama3.2:3b")  # Legacy setting; HTTP uses task defaults.
+    default_chat_model: TaskModelId = "ministral-3:8b"
+    default_vision_model: TaskModelId = "qwen3-vl-8b-instruct-hf:q4_k_m"
+    default_ocr_model: TaskModelId = "glm-ocr:bf16"
+    default_coding_model: TaskModelId = "qwen3.8:27b"
+    default_reasoning_model: TaskModelId = "qwen3.8:27b"
+    default_reasoning_max_tokens: int = Field(default=2048, ge=1)
+    default_classification_model: TaskModelId = "ministral-3:8b"
+    default_embedding_model: TaskModelId = "hf.co/CompendiumLabs/bge-small-en-v1.5-gguf:Q8_0"
+    default_multilingual_embedding_model: TaskModelId = "qwen3-embedding:0.6b"
+    default_rerank_model: TaskModelId = "hf.co/CompendiumLabs/bge-small-en-v1.5-gguf:Q8_0"
+    default_multilingual_rerank_model: TaskModelId = "qwen3-embedding:0.6b"
+    default_tokenizer_model: TaskModelId = "bge-small-en-v1.5-gguf:Q8_0"
 
     # /v1/models is served from a background-refreshed snapshot so metadata
     # discovery never blocks on per-request GGUF probe-loads (issue #69). This

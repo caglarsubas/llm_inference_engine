@@ -58,7 +58,7 @@ def test_unknown_model_returns_both_detail_and_error(client: TestClient) -> None
 
 
 def test_validation_failure_carries_an_error_object(client: TestClient) -> None:
-    response = client.post("/v1/chat/completions", json={"messages": []})
+    response = client.post("/v1/chat/completions", json={"model": "demo:1b"})
     assert response.status_code == 422
     error = response.json()["error"]
     assert error["type"] == "invalid_request_error"
@@ -217,7 +217,7 @@ def test_onion_identity_hierarchy_fails_before_priced_execution(
 
 
 def test_error_responses_also_carry_a_request_id(client: TestClient) -> None:
-    response = client.post("/v1/chat/completions", json={"messages": []})
+    response = client.post("/v1/chat/completions", json={"model": "demo:1b"})
     assert response.status_code == 422
     assert response.headers["x-request-id"]
 

@@ -31,10 +31,14 @@ The worker loads its pinned snapshots from the local Hugging Face cache, disable
 ```sh
 ffmpeg -i input.flac -ar 16000 -ac 1 -c:a pcm_s16le input.wav
 curl --fail-with-body -H "Authorization: Bearer ${SPEECH_BENCH_TOKEN}" \
-  -F model=Systran/faster-whisper-small -F language=en \
+  -F language=en \
   -F response_format=verbose_json -F file=@input.wav \
   http://127.0.0.1:8094/v1/audio/transcriptions
 ```
+
+Omitting the multipart `model` field selects `DEFAULT_TRANSCRIPTION_MODEL`, which defaults to `Systran/faster-whisper-small`. Add `-F model=Systran/faster-whisper-small` to choose it explicitly. To enable more checkpoints, set `SPEECH_MODEL_REVISIONS` to a JSON object mapping each enabled CTranslate2 Hub repository ID to its 40-character commit SHA, including the configured default. Provision the pinned snapshots in the local cache before serving. Both settings can be supplied in the environment or the worker's `.env` file.
+
+The default loads on startup. An explicit override loads the selected revision on demand under the same single-request lock and releases the previous recognizer. The next request that omits the model returns to the configured default. An unknown ID returns 422, and a configured override whose pinned snapshot cannot load returns 503.
 
 The default JSON response contains the transcript. Verbose JSON also includes the model revision, language, duration, segment and word times in seconds. Omitting `language` enables model language detection. To reproduce the three requests, set `SPEECH_BENCH_TOKEN` to a provisioned worker key and run:
 
