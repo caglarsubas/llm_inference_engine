@@ -501,7 +501,7 @@ class OllamaHttpAdapter(HttpUpstreamMixin, InferenceAdapter):
             prompt_tokens=int(data.get("prompt_eval_count") or 0),
             completion_tokens=int(data.get("eval_count") or 0),
             tool_calls=tool_calls,
-            reasoning_content=message.get("thinking") or None,
+            reasoning_content=message.get("thinking"),
         )
 
     @staticmethod
@@ -700,6 +700,7 @@ class OllamaHttpAdapter(HttpUpstreamMixin, InferenceAdapter):
                 done = bool(event.get("done"))
                 yield StreamChunk(
                     text=message.get("content") or "",
+                    reasoning_content=message.get("thinking"),
                     finish_reason=(event.get("done_reason") or "stop") if done else None,
                     # The terminal object carries the counts; earlier ones
                     # don't, and None keeps them out of the route's accounting.

@@ -362,6 +362,7 @@ class StreamNormalizer:
 
     # State machine
     _S_CONTENT = "content"
+    _S_IMPLICIT_REASONING = "implicit_reasoning"
     _S_REASONING = "reasoning"
     _S_TOOL_CALL = "tool_call"
     _S_TOOL_PRELUDE = "tool_prelude"  # post-tool-call, treat words before next tool as reasoning
@@ -375,7 +376,7 @@ class StreamNormalizer:
         self._tools_requested = tools_requested
         self._buf = ""
         self._tool_inner = ""  # accumulates raw text inside <tool_call>...</tool_call>
-        self._state = self._S_REASONING if expects_reasoning_prelude else self._S_CONTENT
+        self._state = self._S_IMPLICIT_REASONING if expects_reasoning_prelude else self._S_CONTENT
         # Track whether we've ever transitioned to "real content" after a tool
         # call. Words emitted between the assistant's start and the first
         # tool_call get re-classified to reasoning_content on flush if the
@@ -385,11 +386,21 @@ class StreamNormalizer:
 
     # -- public API ----------------------------------------------------------
 
-    def feed(self, text: str) -> list[StreamDelta]:
-        if not text:
-            return []
-        self._buf += text
-        return self._drain(final=False)
+    def feed(self, text: str, *, reasoning_content: str | None = None) -> list[StreamDelta]:
+        out = []
+        if reasoning_content is not None:
+            # Native reasoning deltas establish that the backend split the
+            # channels. Only a family-inferred prelude can be superseded;
+            # an explicit inline <think> still needs its own closing tag.
+            if self._state == self._S_IMPLICIT_REASONING:
+                out.extend(self.flush())
+                self._state = self._S_CONTENT
+            if reasoning_content:
+                out.append(StreamDelta(reasoning_content=reasoning_content))
+        if text:
+            self._buf += text
+            out.extend(self._drain(final=False))
+        return out
 
     def flush(self) -> list[StreamDelta]:
         """Drain whatever's left at end-of-stream."""
@@ -411,7 +422,7 @@ class StreamNormalizer:
         while True:
             if self._state == self._S_CONTENT:
                 made_progress = self._drain_content(out, final=final)
-            elif self._state == self._S_REASONING:
+            elif self._state in (self._S_IMPLICIT_REASONING, self._S_REASONING):
                 made_progress = self._drain_reasoning(out, final=final)
             elif self._state == self._S_TOOL_CALL:
                 made_progress = self._drain_tool_call(out, final=final)
