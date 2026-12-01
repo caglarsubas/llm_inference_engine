@@ -142,9 +142,7 @@ class _ReasoningPreludeAdapter(InferenceAdapter):
     The template opens ``<think>`` itself, before the model starts sampling, so
     the opening tag never reaches the engine — the reasoning text simply *is*
     the first thing that arrives, and only the closing tag marks where the
-    answer begins. This is the shape Ollama's OpenAI shim forwards today:
-    everything lands in ``delta.content`` upstream and the engine is the layer
-    that splits it.
+    answer begins. This simulates a backend that returns raw template text.
     """
 
     backend_name = "fake-reasoning"
@@ -235,12 +233,9 @@ async def test_reasoning_tokens_stream_as_labelled_deltas_throughout() -> None:
 async def test_reasoning_labelling_rests_on_the_model_name_heuristic() -> None:
     """The same upstream bytes are labelled by ``infer_model_capabilities`` alone.
 
-    Nothing in ``StreamChunk`` carries a reasoning channel, so the split is the
-    engine's own parse of a pre-opened ``<think>``, keyed off the model id. Pin
-    the dependency: a backend that starts stripping thinking into a field of
-    its own, or a reasoning model whose name misses ``_REASONING_MARKERS``,
-    silently delivers chain-of-thought as answer text — and this is the test
-    that says so.
+    These chunks carry only raw text. The engine's parse of a pre-opened
+    ``<think>`` then depends on the model ID. A backend that returns a separate
+    reasoning channel supplies its own evidence for the split.
     """
     deltas = await _collect_deltas("llama3.2:1b")
 

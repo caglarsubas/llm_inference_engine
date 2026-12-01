@@ -6,6 +6,11 @@ On 26 November 2026, the gateway ran three labeled checks per route against
 visible model outputs, finish reasons, scores, timestamps and build digests.
 [Per-route results](results.json)
 
+On 1 December the two Nemotron routes passed all three extraction cases after
+the gateway began preserving Ollama's final answer. The other three failing
+text routes reproduced their original scores.
+[Rerun with the original criteria](../failed-workloads-2026-12-01/README.md).
+
 ## Workloads
 
 - **Short text extraction.** Each chat model received three independent notes.

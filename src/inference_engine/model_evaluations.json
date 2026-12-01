@@ -70,6 +70,31 @@
       "evidence": "docs/benchmarks/gemma-document-extraction/results.json"
     },
     {
+      "route_id": "gemma3:4b",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
+      },
+      "workload": "document_extraction",
+      "checked_at": "2026-12-01T10:45:06.983173+00:00",
+      "status": "failed",
+      "metrics": {
+        "cases": 8,
+        "valid_json": 8,
+        "schema_valid": 8,
+        "exact_pages": 5,
+        "exact_fields": 37,
+        "total_fields": 40,
+        "median_gateway_latency_s": 1.6824865831295028,
+        "p95_gateway_latency_s": 3.0559890000149608,
+        "peak_footprint_bytes": 4294253072,
+        "peak_ollama_bytes": 3839497337,
+        "median_ttft_s": 1.192483896156773,
+        "p95_ttft_s": 2.5462864579167217
+      },
+      "evidence": "docs/benchmarks/failed-workloads-2026-12-01/invoice-extraction.json"
+    },
+    {
       "route_id": "gemma4:26b",
       "backend": "ollama_http",
       "artifact": {
@@ -116,6 +141,22 @@
         "accuracy": 0.3333333333333333
       },
       "evidence": "docs/benchmarks/local-route-checks/results.json"
+    },
+    {
+      "route_id": "gemma4:e2b",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e"
+      },
+      "workload": "short_text_extraction",
+      "checked_at": "2026-12-01T10:43:38+00:00",
+      "status": "failed",
+      "metrics": {
+        "correct": 1,
+        "examples": 3,
+        "accuracy": 0.3333333333333333
+      },
+      "evidence": "docs/benchmarks/failed-workloads-2026-12-01/short-text-extraction.json"
     },
     {
       "route_id": "gemma4:e4b",
@@ -230,6 +271,22 @@
       "evidence": "docs/benchmarks/local-route-checks/results.json"
     },
     {
+      "route_id": "ministral-3:3b",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d"
+      },
+      "workload": "short_text_extraction",
+      "checked_at": "2026-12-01T10:44:01+00:00",
+      "status": "failed",
+      "metrics": {
+        "correct": 2,
+        "examples": 3,
+        "accuracy": 0.6666666666666666
+      },
+      "evidence": "docs/benchmarks/failed-workloads-2026-12-01/short-text-extraction.json"
+    },
+    {
       "route_id": "ministral-3:8b",
       "backend": "ollama_http",
       "artifact": {
@@ -262,6 +319,22 @@
       "evidence": "docs/benchmarks/local-route-checks/results.json"
     },
     {
+      "route_id": "nemotron-3-nano:30b",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "b725f11174073334edd0c2ff396b8d4e66d7dab22a5a63717ccad5a08a270cf1"
+      },
+      "workload": "short_text_extraction",
+      "checked_at": "2026-12-01T10:43:25+00:00",
+      "status": "passed",
+      "metrics": {
+        "correct": 3,
+        "examples": 3,
+        "accuracy": 1.0
+      },
+      "evidence": "docs/benchmarks/failed-workloads-2026-12-01/short-text-extraction.json"
+    },
+    {
       "route_id": "nemotron3:33b",
       "backend": "ollama_http",
       "artifact": {
@@ -276,6 +349,22 @@
         "accuracy": 0.0
       },
       "evidence": "docs/benchmarks/local-route-checks/results.json"
+    },
+    {
+      "route_id": "nemotron3:33b",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "f6d8b7ff496ccc53429cc480ad53971d522b443ee4a5aa58a6da49e57acf42cf"
+      },
+      "workload": "short_text_extraction",
+      "checked_at": "2026-12-01T10:43:31+00:00",
+      "status": "passed",
+      "metrics": {
+        "correct": 3,
+        "examples": 3,
+        "accuracy": 1.0
+      },
+      "evidence": "docs/benchmarks/failed-workloads-2026-12-01/short-text-extraction.json"
     },
     {
       "route_id": "qwen3-embedding:0.6b",
@@ -311,6 +400,22 @@
         "accuracy": 0.0
       },
       "evidence": "docs/benchmarks/local-route-checks/results.json"
+    },
+    {
+      "route_id": "qwen3.6:27b",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "a50eda8ed977ab48a12431878896b27ffd5cef552c17af3317d9623b939a7f1e"
+      },
+      "workload": "short_text_extraction",
+      "checked_at": "2026-12-01T10:43:59+00:00",
+      "status": "failed",
+      "metrics": {
+        "correct": 0,
+        "examples": 3,
+        "accuracy": 0.0
+      },
+      "evidence": "docs/benchmarks/failed-workloads-2026-12-01/short-text-extraction.json"
     },
     {
       "route_id": "qwen3.8:27b",

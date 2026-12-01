@@ -143,6 +143,8 @@ class OllamaHttpRegistry:
         metadata: dict = {}
         capabilities = body.get("capabilities")
         if isinstance(capabilities, list) and all(isinstance(c, str) for c in capabilities):
+            if "thinking" in capabilities:
+                metadata["native_thinking"] = True
             if "vision" in capabilities:
                 metadata["modality"] = "text+image->text"
             elif "completion" in capabilities:

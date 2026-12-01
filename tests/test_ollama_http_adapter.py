@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
+from unittest.mock import AsyncMock
 
 import httpx
 import pytest
@@ -13,7 +15,9 @@ from inference_engine.adapters.base import (
     UpstreamGenerationError,
 )
 from inference_engine.adapters.ollama_http import OllamaHttpAdapter
+from inference_engine.api.chat import _generate_blocking_once, _stream_response
 from inference_engine.api.models import _context_lengths
+from inference_engine.auth import Identity
 from inference_engine.config import settings
 from inference_engine.registry import ModelDescriptor, get_upstream_breaker
 from inference_engine.registry.breaker import CLOSED
@@ -476,6 +480,63 @@ async def test_the_stream_reads_ndjson_and_the_trailing_counts() -> None:
     assert "".join(c.text for c in chunks) == "hi there"
     assert chunks[-1].finish_reason == "stop"
     assert (chunks[-1].prompt_tokens, chunks[-1].completion_tokens) == (21, 5)
+
+
+@pytest.mark.parametrize(
+    "advertises_thinking,think,thought,answer,finish,expected_content,expected_reasoning",
+    [
+        (False, None, "private draft", "D-04", "stop", "D-04", "private draft"),
+        (True, None, None, "D-04", "stop", "D-04", ""),
+        (False, False, None, "D-04", "stop", "D-04", ""),
+        (False, None, "private draft", "", "length", "", "private draft"),
+        (False, None, None, "raw prelude", "length", "", "raw prelude"),
+    ],
+)
+async def test_nemotron_native_and_raw_channels_through_chat(
+    advertises_thinking, think, thought, answer, finish, expected_content, expected_reasoning
+) -> None:
+    route = "nemotron3:33b"
+    descriptor = replace(
+        _make_descriptor(), name="nemotron3", tag="33b",
+        params={"model_id": route, "native_thinking": advertises_thinking},
+    )
+    adapter = OllamaHttpAdapter()
+    await adapter.load(descriptor)
+
+    def respond(req: httpx.Request) -> httpx.Response:
+        body = json.loads(req.content)
+        assert body.get("think") == think
+        terminal = {"done": True, "done_reason": finish, "prompt_eval_count": 7, "eval_count": 3}
+        message = {"content": answer}
+        if thought is not None:
+            message["thinking"] = thought
+        if not body["stream"]:
+            return httpx.Response(200, json={"message": message, **terminal})
+        frames = []
+        if thought is not None:
+            frames.append({"message": {"thinking": thought, "content": ""}, "done": False})
+        frames.extend([{"message": {"content": answer}, "done": False}, terminal])
+        return httpx.Response(200, text="\n".join(json.dumps(frame) for frame in frames))
+
+    _install_transport(adapter, respond)
+    args = dict(
+        adapter=adapter, model_name=route, messages=[ChatMessage(role="user", content="bay?")],
+        params=GenerationParams(think=think), identity=Identity(tenant="dev", key_id="fixture"),
+    )
+    result = await _generate_blocking_once(**args)
+    assert (result.text, result.reasoning_content or "") == (expected_content, expected_reasoning)
+    assert (result.finish_reason, result.prompt_tokens, result.completion_tokens) == (finish, 7, 3)
+    request = AsyncMock()
+    request.is_disconnected.return_value = False
+    events = [
+        event["data"] async for event in _stream_response(**args, request=request)
+    ]
+    await adapter.unload()
+    assert events[-1] == "[DONE]"
+    choices = [choice for e in events[:-1] for choice in json.loads(e)["choices"]]
+    assert choices[-1]["finish_reason"] == finish
+    assert "".join(c["delta"].get("content") or "" for c in choices) == expected_content
+    assert "".join(c["delta"].get("reasoning_content") or "" for c in choices) == expected_reasoning
 
 
 @pytest.mark.asyncio
