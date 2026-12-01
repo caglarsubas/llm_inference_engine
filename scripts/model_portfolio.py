@@ -83,15 +83,21 @@ def main(argv: list[str] | None = None) -> int:
             entries = [entry for entry in entries if entry.id == args.repo_id]
         variants = [(entry.id, variant) for entry in entries for variant in entry.variants]
         if args.json:
-            print(json.dumps([
-                {"parent_id": parent, **variant.model_dump()} for parent, variant in variants
-            ], indent=2))
+            rows = []
+            for parent, variant in variants:
+                observed = variant.popularity_observed_on or catalog.popularity_observed_on
+                row = {"parent_id": parent, **variant.model_dump(mode="json")}
+                row["popularity_observed_on"] = observed.isoformat() if observed else None
+                rows.append(row)
+            print(json.dumps(rows, indent=2))
         else:
-            print("Parent\tDistribution\tFormat\tQuantization\tDownload (GB)\tRepo downloads (30d)")
+            print("Parent\tDistribution\tFormat\tQuantization\tDownload (GB)"
+                  "\tRepo downloads (30d)\tObserved")
             for parent, variant in variants:
                 downloads = f"{variant.downloads_30d:,}" if variant.downloads_30d is not None else "—"
+                observed = variant.popularity_observed_on or catalog.popularity_observed_on or "—"
                 print(f"{parent}\t{variant.repo_id}\t{variant.format}\t{variant.quantization}"
-                      f"\t{variant.size_bytes / 1e9:.2f}\t{downloads}")
+                      f"\t{variant.size_bytes / 1e9:.2f}\t{downloads}\t{observed}")
         return 0
     if args.repo_id:
         parser.error("repo_id applies only to variants or download")
@@ -100,13 +106,12 @@ def main(argv: list[str] | None = None) -> int:
         print(subset.model_dump_json(indent=2, exclude_none=True, exclude_unset=True))
     else:
         print(f"Portfolio reviewed {catalog.reviewed_on}")
-        if catalog.popularity_observed_on:
-            print(f"30-day Hugging Face downloads observed {catalog.popularity_observed_on}")
-        print("Repository\tFamily\tSize\tTasks\tLicense\tDownloads (30d)")
+        print("Repository\tFamily\tSize\tTasks\tLicense\tDownloads (30d)\tObserved")
         for entry in entries:
             row = (
                 entry.id, entry.family, entry.size, ", ".join(entry.tasks),
                 entry.license, f"{entry.downloads_30d:,}" if entry.downloads_30d is not None else "—",
+                str(entry.popularity_observed_on or catalog.popularity_observed_on or "—"),
             )
             print("\t".join(row))
     return 0

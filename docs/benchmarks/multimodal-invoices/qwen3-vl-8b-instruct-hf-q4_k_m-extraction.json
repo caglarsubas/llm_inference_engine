@@ -1,0 +1,205 @@
+{
+  "workload": "document_extraction",
+  "results": [
+    {
+      "started_at": "2026-12-01T15:24:49.473183+00:00",
+      "gateway_revision": "3c24ecf99b829ee7738fbfd06f00e701dfd18dbb",
+      "model": "qwen3-vl-8b-instruct-hf:q4_k_m",
+      "task": "extraction",
+      "fixture_sha256": "3b0ec1baadaf915d4f7eefd75ce5687a49b967ac7f6d1f1f639cd691e1096f83",
+      "ollama_version": "0.32.14",
+      "backend": "ollama_http",
+      "digest": "sha256:96d680a1ec95f846fa8122987a9c158cc34c612d0d7081a0e2d86c144487adf4",
+      "quantization": "Q4_K_M",
+      "capabilities": [
+        "tools",
+        "completion",
+        "vision"
+      ],
+      "model_substitution": "off",
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 21,
+      "rows": [
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"132.50\",\n  \"currency\": \"USD\",\n  \"invoice_id\": \"CL-1842\",\n  \"issue_date\": \"2026-04-17\",\n  \"issuer\": \"Cedar Loom Studio\"\n}",
+          "ttft_s": 2.2123386249877512,
+          "finish_reason": "stop",
+          "gateway_latency_s": 2.8852498340420425,
+          "case": "page-01",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"987.00\",\n  \"currency\": \"EUR\",\n  \"invoice_id\": \"MF-9037\",\n  \"issue_date\": \"2026-05-08\",\n  \"issuer\": \"Marble Finch Supply\"\n}",
+          "ttft_s": 1.055085124913603,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.630748791852966,
+          "case": "page-02",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"64.75\",\n  \"currency\": \"GBP\",\n  \"invoice_id\": \"NQ-2026-88\",\n  \"issue_date\": \"2026-03-06\",\n  \"issuer\": \"NORTH QUAY PRINT\"\n}",
+          "ttft_s": 1.1835582919884473,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.83401370793581,
+          "case": "page-03",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"1248.09\",\n  \"currency\": \"CAD\",\n  \"invoice_id\": \"AK-0074\",\n  \"issue_date\": \"2026-06-19\",\n  \"issuer\": \"Amber Kite Works\"\n}",
+          "ttft_s": 1.032192749902606,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.6153730829246342,
+          "case": "page-04",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"0.00\",\n  \"currency\": \"AUD\",\n  \"invoice_id\": \"SC-6201\",\n  \"issue_date\": \"2026-08-11\",\n  \"issuer\": \"Spruce Canal Goods\"\n}",
+          "ttft_s": 1.0358204580843449,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.7032656660303473,
+          "case": "page-05",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"61.30\",\n  \"currency\": \"NZD\",\n  \"invoice_id\": \"PH-2049\",\n  \"issue_date\": null,\n  \"issuer\": \"PATTERN HOUSE\"\n}",
+          "ttft_s": 1.0838502498809248,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.5229323750827461,
+          "case": "page-06",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"887.29\",\n  \"currency\": \"USD\",\n  \"invoice_id\": \"WT-1095\",\n  \"issue_date\": \"2026-07-03\",\n  \"issuer\": \"Willow Tram Services\"\n}",
+          "ttft_s": 1.1265626249369234,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.7845409999135882,
+          "case": "page-07",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": false,
+          "exact_fields": 4
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"amount_due\": \"1425.40\",\n  \"currency\": \"CHF\",\n  \"invoice_id\": \"EA-0008\",\n  \"issue_date\": \"2026-09-14\",\n  \"issuer\": \"Elm Arc Materials\"\n}",
+          "ttft_s": 1.134136375039816,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.7065215830225497,
+          "case": "page-08",
+          "kind": "extraction",
+          "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+          "context_length": 32768,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5
+        }
+      ],
+      "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "invoice_id",
+          "issuer",
+          "issue_date",
+          "currency",
+          "amount_due"
+        ],
+        "properties": {
+          "invoice_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "issue_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount_due": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "max_tokens": 192,
+      "completed_at": "2026-12-01T15:25:04.170998+00:00",
+      "summary": {
+        "requests": 8,
+        "completed": 8,
+        "p95_ttft_s": 2.2123386249877512,
+        "p95_gateway_latency_s": 2.8852498340420425,
+        "schema_valid_pages": 8,
+        "exact_fields": 39,
+        "exact_pages": 7,
+        "reference_fields": 40,
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ]
+}

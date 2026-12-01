@@ -1,0 +1,82 @@
+{
+  "finished_utc": "2026-12-01T14:53:38.989463+00:00",
+  "device": "cpu",
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "scikit-image": "0.25.2",
+    "numpy": "2.5.5"
+  },
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "queries": [
+    "an astronaut wearing a spacesuit",
+    "a close-up photo of a cat",
+    "a cup of coffee on a saucer",
+    "a space rocket on a launch pad",
+    "a person using a camera on a tripod"
+  ],
+  "documents": [
+    "astronaut",
+    "chelsea",
+    "coffee",
+    "rocket",
+    "camera"
+  ],
+  "elapsed_s": 0.0923,
+  "document_vectors_float32_bytes": 10240,
+  "positive_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "positive_ranks": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "scores": [
+    [
+      28.757593,
+      16.985058,
+      11.877517,
+      19.263973,
+      15.979658
+    ],
+    [
+      14.433947,
+      30.878483,
+      19.039597,
+      16.063263,
+      19.146904
+    ],
+    [
+      16.691444,
+      19.465546,
+      29.41223,
+      13.780416,
+      18.657314
+    ],
+    [
+      19.644751,
+      16.780067,
+      12.541767,
+      28.696507,
+      20.986097
+    ],
+    [
+      18.860035,
+      18.586647,
+      14.311126,
+      19.783552,
+      31.899611
+    ]
+  ],
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "ndcg_at_3": 1.0
+}

@@ -1,0 +1,67 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+  "voice": "Ryan",
+  "device": "mps",
+  "packages": {
+    "torch": "2.8.0",
+    "qwen-tts": "0.1.1"
+  },
+  "load_seconds": 3.282,
+  "cases": [
+    {
+      "prompt": "The blue train arrives at the station on Friday morning.",
+      "file": "qwen-1.wav",
+      "sha256": "993b826af43198bb29448733e9b36ae5609ee316a2b9bd95bbc8248cb95e72dc",
+      "sample_rate_hz": 24000,
+      "seconds": 6.08,
+      "rms": 0.03634,
+      "generation_seconds": 16.905,
+      "real_time_factor": 2.781,
+      "signal_pass": true,
+      "asr_transcript": "Whoa, whoa, whoa, shush, shush, shush.",
+      "word_errors": 10,
+      "reference_words": 10,
+      "wav_rate_hz": 24000,
+      "wav_channels": 1,
+      "wav_encoding": "PCM16",
+      "wav_frames": 145920
+    },
+    {
+      "prompt": "Send the revised report to the finance team after lunch.",
+      "file": "qwen-2.wav",
+      "sha256": "68e035f7a9fdae66b8eb6dea9c184f938f0abc9948d424bfd15a57dfb9ecfad4",
+      "sample_rate_hz": 24000,
+      "seconds": 10.64,
+      "rms": 0.04388,
+      "generation_seconds": 27.18,
+      "real_time_factor": 2.555,
+      "signal_pass": true,
+      "asr_transcript": "\u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db \u56db",
+      "word_errors": 10,
+      "reference_words": 10,
+      "wav_rate_hz": 24000,
+      "wav_channels": 1,
+      "wav_encoding": "PCM16",
+      "wav_frames": 255360
+    }
+  ],
+  "decoding": "publisher-sampling",
+  "seed": 42,
+  "max_new_tokens": 192,
+  "asr": {
+    "model": "Systran/faster-whisper-small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 5,
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.1",
+    "scipy": "1.18.1",
+    "word_errors": 20,
+    "reference_words": 20,
+    "wer": 1.0
+  },
+  "passed": false,
+  "dtype": "torch.bfloat16"
+}

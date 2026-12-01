@@ -1818,12 +1818,21 @@ build produced schema-valid JSON on every page and missed the accuracy
 threshold. Both filled in a currency on a page that omitted it.
 [Fixture, measurements and model selection](docs/benchmarks/gemma-document-extraction/README.md).
 
-The other 17 local builds have a short text extraction or retrieval check.
+The November 26 qualification covered 17 additional local builds with a short text extraction or retrieval check.
 Ten of 15 chat routes returned all three requested strings exactly. Both
 embedding routes ranked the labeled passage first for every query. A model
 that passes a text check still needs an image evaluation before it can be
 selected for invoice extraction.
 [Per-route measurements, prompts and criteria](docs/benchmarks/local-route-checks/README.md).
+
+On December 1 the publisher Qwen3-VL 8B Q4_K_M build with its vision projector
+matched 39 of 40 invoice fields. GLM-OCR read 16 of 18 table cells on the same
+fixture. BGE-small Q8_0 ranked the correct passage first on all three gateway
+retrieval queries. The optional local speech worker also has English and Turkish
+transcription measurements.
+[Invoice and OCR results](docs/benchmarks/multimodal-invoices/README.md) ·
+[Retrieval results](docs/benchmarks/portfolio-retrieval/README.md) ·
+[Speech worker setup](docs/benchmarks/speech-transcription/README.md).
 
 To publish another evaluation, save its scored output under `docs/benchmarks/`
 and add a dated entry to `src/inference_engine/model_evaluations.json` with

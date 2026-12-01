@@ -1,0 +1,82 @@
+{
+  "finished_utc": "2026-12-01T15:00:12.153289+00:00",
+  "device": "cpu",
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "scikit-image": "0.25.2",
+    "numpy": "2.5.5"
+  },
+  "model": "google/siglip2-base-patch16-224",
+  "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+  "queries": [
+    "an astronaut wearing a spacesuit",
+    "a close-up photo of a cat",
+    "a cup of coffee on a saucer",
+    "a space rocket on a launch pad",
+    "a person using a camera on a tripod"
+  ],
+  "documents": [
+    "astronaut",
+    "chelsea",
+    "coffee",
+    "rocket",
+    "camera"
+  ],
+  "elapsed_s": 0.3164,
+  "document_vectors_float32_bytes": 15360,
+  "positive_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "positive_ranks": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "scores": [
+    [
+      -5.031807,
+      -16.808037,
+      -18.116264,
+      -10.058565,
+      -11.649579
+    ],
+    [
+      -18.495911,
+      0.674723,
+      -16.574781,
+      -15.973401,
+      -14.396768
+    ],
+    [
+      -20.644678,
+      -15.172624,
+      -1.559388,
+      -18.524563,
+      -18.802956
+    ],
+    [
+      -14.104265,
+      -21.226902,
+      -20.671246,
+      1.097652,
+      -16.68997
+    ],
+    [
+      -17.125086,
+      -19.253767,
+      -22.242542,
+      -16.491512,
+      -1.41621
+    ]
+  ],
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "ndcg_at_3": 1.0
+}
