@@ -331,6 +331,37 @@ finish. `/v1/health` stays open and reports `status: "starting"`;
 inference, eval, and admin routes return a typed 503 detail with
 `type: "engine_starting"` until the probe pass completes.
 
+### Choosing a model by task
+
+Omit `model` to use the configured route. Include an explicit `model` string to override the task default for that request. The selected ID goes through the same authorization, signed routing, admission and accounting as a caller-supplied ID. The response identifies the model that served the request. Existing substitution and fallback settings still apply.
+
+| Request | Selection on omission | Environment setting | Shipped route |
+|---|---|---|---|
+| Chat, Responses or legacy completions with text | General text | `DEFAULT_CHAT_MODEL` | `ministral-3:8b` |
+| Chat containing an `image_url` part in any message, or `"task":"vision"` | Image questions and structured extraction | `DEFAULT_VISION_MODEL` | `qwen3-vl-8b-instruct-hf:q4_k_m` |
+| Image chat with `"task":"ocr"` | Page transcription | `DEFAULT_OCR_MODEL` | `glm-ocr:bf16` |
+| Text generation with `"task":"coding"` or `"task":"reasoning"` | Code or reasoning | `DEFAULT_CODING_MODEL`, `DEFAULT_REASONING_MODEL` | `qwen3.8:27b` |
+| Text generation with `"task":"classification"` | Label selection | `DEFAULT_CLASSIFICATION_MODEL` | `ministral-3:8b` |
+| Embeddings or cosine reranking | English | `DEFAULT_EMBEDDING_MODEL`, `DEFAULT_RERANK_MODEL` | `hf.co/CompendiumLabs/bge-small-en-v1.5-gguf:Q8_0` |
+| Embeddings or cosine reranking with `"task":"multilingual"` | Multilingual | `DEFAULT_MULTILINGUAL_EMBEDDING_MODEL`, `DEFAULT_MULTILINGUAL_RERANK_MODEL` | `qwen3-embedding:0.6b` |
+| Tokenization and detokenization | Shared in-process vocabulary | `DEFAULT_TOKENIZER_MODEL` | `bge-small-en-v1.5-gguf:Q8_0` |
+| Evaluation judge | Rubrics without an explicit judge | `DEFAULT_JUDGE_MODEL` | `llama3.2:3b` |
+| Optional transcription worker | Recorded speech | `DEFAULT_TRANSCRIPTION_MODEL` | `Systran/faster-whisper-small` |
+
+The optional top-level `task` field selects a default on endpoints with more than one task. Omitting it from chat uses the actual content parts to distinguish images from text. Specify OCR, coding, reasoning, classification or multilingual retrieval when that distinction matters. Responses and legacy completions accept the text tasks. When `task` is `reasoning`, the output allowance defaults to `DEFAULT_REASONING_MAX_TOKENS=2048`. On a scheduling puzzle, Qwen used 1,241 tokens to return the correct answer and exhausted a 512-token allowance without returning an answer. An explicit output limit takes precedence. For machine-readable classification labels use a strict JSON response schema. [Coding, reasoning and classification checks](docs/benchmarks/task-model-defaults.json) Reranking uses embedding cosine similarity. Use the same embedding model for indexing and querying a collection.
+
+For example, both bodies below work with `POST /v1/embeddings`. The first uses the configured multilingual default. The second explicitly chooses a different vector space.
+
+```json
+{"task":"multilingual","input":"Merhaba"}
+```
+
+```json
+{"model":"embeddinggemma:300m","input":"Merhaba"}
+```
+
+Set route IDs for your deployment in its environment or `.env`, then restart the serving process. Under a signed policy, configure a model or alias authorized by that policy. The shipped tokenizer handles raw BGE text. For a generation token budget or templated chat messages, choose an in-process tokenizer for that generation model. The separate [speech worker](docs/benchmarks/speech-transcription/README.md) accepts installed, allowlisted transcription builds. The [portfolio](docs/MODEL_PORTFOLIO.md) also includes workloads such as image generation and speech synthesis that require their own serving runtime.
+
 ### OpenAI request/response compatibility
 
 Request fields honoured on `/v1/chat/completions` beyond the basics:
@@ -771,7 +802,7 @@ common ones, so a var missing from that file is still settable:
 | `OPENROUTER_UPSTREAM_PROBE_TTL_SECONDS` | `60`                                                                      | Reuse window for one fetched OpenRouter catalog across every configured descriptor |
 | `OPENROUTER_LAST_KNOWN_GOOD_SECONDS` | `900`                                                                        | Grace window that keeps serving the last good OpenRouter catalog through a transient failure; `0` prunes on the first failure |
 | `PREFER_MLX_OVER_GGUF`   | `true`                                                                                   | On a name collision, MLX wins (faster on Apple Silicon)  |
-| `DEFAULT_MODEL`          | `llama3.2:3b`                                                                            | Used by smoke test by default                            |
+| Task model defaults | [Route IDs by task](#choosing-a-model-by-task) | Set the corresponding `DEFAULT_*_MODEL` to an installed route or authorized routing alias. |
 | `MODELS_SNAPSHOT_REFRESH_SECONDS` | `15`                                                                            | Rebuild cadence for the background `/v1/models` snapshot, so discovery never blocks on probe-loads; `0` disables the background refresh |
 | `CHAT_COMPLETION_TIMEOUT_SECONDS` | `120`                                                                            | HTTP-backed chat deadline; `0` disables. Keep below public proxy caps. |
 | `UPSTREAM_RETRY_ENABLED` | `true`                                                                                   | Retry an idempotent HTTP upstream call on the same deployment before falling back to a different model; `false` restores fallback-only resilience |
@@ -1818,12 +1849,21 @@ build produced schema-valid JSON on every page and missed the accuracy
 threshold. Both filled in a currency on a page that omitted it.
 [Fixture, measurements and model selection](docs/benchmarks/gemma-document-extraction/README.md).
 
-The other 17 local builds have a short text extraction or retrieval check.
+The November 26 qualification covered 17 additional local builds with a short text extraction or retrieval check.
 Ten of 15 chat routes returned all three requested strings exactly. Both
 embedding routes ranked the labeled passage first for every query. A model
 that passes a text check still needs an image evaluation before it can be
 selected for invoice extraction.
 [Per-route measurements, prompts and criteria](docs/benchmarks/local-route-checks/README.md).
+
+On December 1 the publisher Qwen3-VL 8B Q4_K_M build with its vision projector
+matched 39 of 40 invoice fields. GLM-OCR read 16 of 18 table cells on the same
+fixture. BGE-small Q8_0 ranked the correct passage first on all three gateway
+retrieval queries. The optional local speech worker also has English and Turkish
+transcription measurements.
+[Invoice and OCR results](docs/benchmarks/multimodal-invoices/README.md) ·
+[Retrieval results](docs/benchmarks/portfolio-retrieval/README.md) ·
+[Speech worker setup](docs/benchmarks/speech-transcription/README.md).
 
 To publish another evaluation, save its scored output under `docs/benchmarks/`
 and add a dated entry to `src/inference_engine/model_evaluations.json` with

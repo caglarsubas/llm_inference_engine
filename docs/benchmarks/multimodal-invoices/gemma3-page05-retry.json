@@ -1,0 +1,20 @@
+{
+  "purpose": "Single retry after page-05 transport timeout in the original 8-page corpus",
+  "original_evidence": "gemma3-12b-ocr.json",
+  "model": "gemma3:12b",
+  "digest": "sha256:b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "gateway_revision": "3c24ecf99b829ee7738fbfd06f00e701dfd18dbb",
+  "case": "page-05",
+  "case_sha256": "468545e8a8242454ffbdbc19f49bbe32dad253cea4193ab8afa87733212b0702",
+  "started_at": "2026-12-01T15:00:17.574372+00:00",
+  "completed_at": "2026-12-01T15:00:19.395988+00:00",
+  "row": {
+    "completed": true,
+    "content": "Here's the extracted text from the image:\n\n**TAX INVOICE**\n\n**Spruce Canal Goods**\n\nInvoice ID: SC-6201\nInvoice date: 2026-08-11\nCurrency: AUD\nGross total: 384.00\nAmount received: 384.00\nAmount due: 0.00\n\nSettlement record",
+    "ttft_s": 0.412684665992856,
+    "finish_reason": "stop",
+    "gateway_latency_s": 1.8214387909974903,
+    "character_edits": 48,
+    "word_edits": 13
+  }
+}

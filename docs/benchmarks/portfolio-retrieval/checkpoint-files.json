@@ -1,0 +1,65 @@
+{
+  "BAAI/bge-reranker-v2-m3": {
+    "files": {
+      "config.json": "9f62673cb00ec41dcec8947b9ed16f6f2eb23ba2",
+      "model.safetensors": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "special_tokens_map.json": "b1879d702821e753ffe4245048eee415d54a9385",
+      "tokenizer.json": "69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15",
+      "tokenizer_config.json": "328a00a9a560aadcf2a3064f917517359eb3cc26"
+    },
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  },
+  "BAAI/bge-small-en-v1.5": {
+    "files": {
+      "config.json": "3992bf890728a92476c700e6e657fd696eb94160",
+      "config_sentence_transformers.json": "dcb0c0d97d09b930d13600b1a773ddb27e441aab",
+      "model.safetensors": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "modules.json": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43",
+      "sentence_bert_config.json": "ea85692bff64b0d1917833c31ddbca8ab10f5455",
+      "special_tokens_map.json": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "tokenizer.json": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+      "tokenizer_config.json": "37fca74771bc76a8e01178ce3a6055a0995f8093",
+      "vocab.txt": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+    },
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "google/siglip2-base-patch16-224": {
+    "files": {
+      "config.json": "c8cd2a20e58a738f44f267ae19f9568ff1095698",
+      "model.safetensors": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+      "preprocessor_config.json": "2e52d8e8492b5c496ae04c37bfa09760469fb18b",
+      "special_tokens_map.json": "8d6368f7e735fbe4781bf6e956b7c6ad0586df80",
+      "tokenizer.json": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+      "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+      "tokenizer_config.json": "d97c5412159422c3b56fbc99076b1dcc25dd7856"
+    },
+    "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+  },
+  "laion/clap-htsat-fused": {
+    "files": {
+      "config.json": "7907d3cde2ed499c697371287e288aa2beded3f9",
+      "merges.txt": "6636bda4a1fd7a63653dffb22683b8162c8de956",
+      "model.safetensors": "3f648de6d030e17494be455d323b8d191233fbae0c7ce0ba745fd21a926a63a6",
+      "preprocessor_config.json": "d439910a3317697a54f06ad5083af1810c27d803",
+      "special_tokens_map.json": "d5698132694f4f1bcff08fa7d937b1701812598e",
+      "tokenizer.json": "99f518e1ee65361b4d772c6f805508dbf30cfd8b",
+      "tokenizer_config.json": "058e2e071e2a76af9dc9a10940053477ce8329d3",
+      "vocab.json": "4ebe4bb3f3114daf2e4cc349f24873a1175a35d7"
+    },
+    "revision": "365dea6ef167def6676140ed93bbc43f84dabb28"
+  },
+  "openai/clip-vit-base-patch32": {
+    "files": {
+      "config.json": "a2a88b96561196777ca173b15309ea859f4d2ce0",
+      "merges.txt": "bbfec752c9a675946c6dce106def6f35c882dcc2",
+      "preprocessor_config.json": "5a12a1eb250987a4eee0e3e7d7338c4b22724be1",
+      "pytorch_model.bin": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+      "special_tokens_map.json": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae",
+      "tokenizer.json": "564c0ebd5ce29c4ee4864004aee693deadd3128c",
+      "tokenizer_config.json": "4fdaf6842dd5a725b940c92b6b692490ce59d548",
+      "vocab.json": "182766ce89b439768edadda342519f33802f5364"
+    },
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  }
+}

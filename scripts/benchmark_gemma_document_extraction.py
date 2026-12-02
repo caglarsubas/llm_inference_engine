@@ -142,6 +142,45 @@ def peak(samples, key):
     return max(values, default=None)
 
 
+def extraction_schema(fields):
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": fields,
+        "properties": {key: {"type": ["string", "null"]} for key in fields},
+    }
+
+
+def extraction_request(model, image, schema):
+    return {
+        "model": model,
+        "stream": True,
+        "temperature": 0,
+        "seed": 21,
+        "top_p": 1.0,
+        "max_tokens": 192,
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": "invoice", "strict": True, "schema": schema},
+        },
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": PROMPT},
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": "data:image/png;base64,"
+                            + base64.b64encode(image).decode()
+                        },
+                    },
+                ],
+            }
+        ],
+    }
+
+
 def run_model(gateway, daemon, pid, tag, fixture, images, schema):
     model = tag["name"]
     if daemon.get("/api/ps").raise_for_status().json()["models"]:
@@ -159,33 +198,7 @@ def run_model(gateway, daemon, pid, tag, fixture, images, schema):
         sampler.start()
         try:
             for case, image in zip(fixture["cases"], images, strict=True):
-                payload = {
-                    "model": model,
-                    "stream": True,
-                    "temperature": 0,
-                    "seed": 21,
-                    "top_p": 1.0,
-                    "max_tokens": 192,
-                    "response_format": {
-                        "type": "json_schema",
-                        "json_schema": {"name": "invoice", "strict": True, "schema": schema},
-                    },
-                    "messages": [
-                        {
-                            "role": "user",
-                            "content": [
-                                {"type": "text", "text": PROMPT},
-                                {
-                                    "type": "image_url",
-                                    "image_url": {
-                                        "url": "data:image/png;base64,"
-                                        + base64.b64encode(image).decode()
-                                    },
-                                },
-                            ],
-                        }
-                    ],
-                }
+                payload = extraction_request(model, image, schema)
                 before = monitor.resident(arm)
                 t0 = time.monotonic()
                 row = consume(gateway, model, payload)
@@ -294,12 +307,7 @@ def main():
         if sha256(image) != case["sha256"]:
             raise ValueError(f"Fixture image digest mismatch for {case['id']}")
         images.append(image)
-    schema = {
-        "type": "object",
-        "additionalProperties": False,
-        "required": fixture["fields"],
-        "properties": {key: {"type": ["string", "null"]} for key in fixture["fields"]},
-    }
+    schema = extraction_schema(fixture["fields"])
     headers = {"Connection": "close", "x-engine-model-substitution": "off"}
     key = os.getenv("INFERENCE_ENGINE_API_KEY")
     if key:

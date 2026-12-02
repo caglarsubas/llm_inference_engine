@@ -1,0 +1,10 @@
+# Isolated CPU speech worker and benchmark client.
+ctranslate2==4.9.1
+fastapi==0.165.0
+faster-whisper==1.2.1
+httpx==0.29.0
+huggingface-hub==0.36.2
+python-multipart==0.0.34
+pydantic-settings==2.16.3
+structlog==26.1.0
+uvicorn==0.55.0

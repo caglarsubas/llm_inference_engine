@@ -1,0 +1,160 @@
+{
+  "at": "2026-12-01T20:26:45.933799+00:00",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 17,
+    "substitution": "off"
+  },
+  "prompts": {
+    "coding": "Write exactly one Python boolean expression that is True when the two nonempty half-open integer intervals [a_start,a_end) and [b_start,b_end) overlap. Touching endpoints do not overlap. Use the four given variable names, comparisons and Python boolean operators only. Return the expression alone without Markdown.",
+    "reasoning": "Six jobs named A, B, C, D, E, F occupy six consecutive slots. D is exactly two slots after A. C is immediately before E. F occurs after E and before B. B is not last. Give the only valid complete schedule as a single six-letter string in execution order. Output the string only.",
+    "classification": "Classify these three support tickets, in order, under exactly one of \"account_access\", \"billing\", \"shipping\". Return only a JSON array of three labels. (1) I know my password but my authenticator was on my lost phone and I am locked out. (2) The annual plan was charged twice on the same card. (3) The tracking page has said out for delivery for a week."
+  },
+  "results": [
+    {
+      "task": "classification",
+      "model": "ministral-3:8b",
+      "budget": null,
+      "manifest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "status": false,
+      "answer": "```json\n[\"account_access\", \"billing\", \"shipping\"]\n```",
+      "finish_reason": "stop",
+      "response_model": "ministral-3:8b",
+      "substitution": null,
+      "fallback": null,
+      "tokens": 16,
+      "error": "JSONDecodeError Expecting value: line 1 column 1 (char 0)",
+      "elapsed": 15.07
+    },
+    {
+      "task": "classification",
+      "model": "gemma3:12b",
+      "budget": null,
+      "manifest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+      "status": false,
+      "answer": "```json\n[\"account_access\", \"billing\", \"shipping\"]\n```",
+      "finish_reason": "stop",
+      "response_model": "gemma3:12b",
+      "substitution": null,
+      "fallback": null,
+      "tokens": 18,
+      "error": "JSONDecodeError Expecting value: line 1 column 1 (char 0)",
+      "elapsed": 12.93
+    },
+    {
+      "task": "coding",
+      "model": "qwen3.8:27b",
+      "budget": null,
+      "manifest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "status": true,
+      "answer": "a_start < b_end and b_start < a_end",
+      "finish_reason": "stop",
+      "response_model": "qwen3.8:27b",
+      "substitution": null,
+      "fallback": null,
+      "tokens": 235,
+      "score": {
+        "correct_cases": 441,
+        "cases": 441,
+        "passed": true
+      },
+      "elapsed": 68.75
+    },
+    {
+      "task": "reasoning",
+      "model": "qwen3.8:27b",
+      "budget": null,
+      "manifest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "status": false,
+      "answer": "",
+      "finish_reason": "length",
+      "response_model": "qwen3.8:27b",
+      "substitution": null,
+      "fallback": null,
+      "tokens": 512,
+      "score": {
+        "expected": "CEFABD",
+        "passed": false
+      },
+      "elapsed": 17.44
+    },
+    {
+      "task": "reasoning",
+      "model": "qwen3.8:27b",
+      "budget": 2048,
+      "manifest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "status": true,
+      "answer": "CEFABD",
+      "finish_reason": "stop",
+      "response_model": "qwen3.8:27b",
+      "substitution": null,
+      "fallback": null,
+      "tokens": 1241,
+      "score": {
+        "expected": "CEFABD",
+        "passed": true
+      },
+      "elapsed": 41.63
+    },
+    {
+      "task": "reasoning",
+      "model": "gemma3:12b",
+      "budget": null,
+      "manifest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+      "status": false,
+      "answer": "ADEFBC",
+      "finish_reason": "stop",
+      "response_model": "gemma3:12b",
+      "substitution": null,
+      "fallback": null,
+      "tokens": 4,
+      "score": {
+        "expected": "CEFABD",
+        "passed": false
+      },
+      "elapsed": 5.72
+    }
+  ],
+  "strict_classification": {
+    "request": {
+      "model": "ministral-3:8b",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Classify these three support tickets, in order, under exactly one of \"account_access\", \"billing\", \"shipping\". Return only a JSON array of three labels. (1) I know my password but my authenticator was on my lost phone and I am locked out. (2) The annual plan was charged twice on the same card. (3) The tracking page has said out for delivery for a week."
+        }
+      ],
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 17,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "classifications",
+          "strict": true,
+          "schema": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "account_access",
+                "billing",
+                "shipping"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "model": "ministral-3:8b",
+      "answer": "[\n    \"account_access\",\n    \"billing\",\n    \"shipping\"\n]",
+      "finish_reason": "stop",
+      "elapsed": 0.55,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "page-01": {
+    "text": "INVOICE\nCedar Loom Studio\nInvoice no. CL-1842\nIssued 2026-04-17\nItem Amount (USD)\nLinen samples 120.00\nDelivery 12.50\nAmount due USD 132.50\nAccounts receivable copy",
+    "table_box": [35, 373, 855, 710],
+    "table": [["Item", "Amount (USD)"], ["Linen samples", "120.00"], ["Delivery", "12.50"], ["Amount due", "USD 132.50"]]
+  },
+  "page-02": {
+    "text": "Marble Finch Supply INVOICE\nINVOICE NUMBER PURCHASE ORDER\nMF-9037 PO-7710\nInvoice date Payment due\n8 May 2026 7 June 2026\nSubtotal EUR 940.00\nTax EUR 47.00\nGrand total due EUR 987.00\nAccounts receivable copy"
+  },
+  "page-03": {
+    "text": "NORTH QUAY PRINT\nINVOICE / COUNTER COPY\nBill no. NQ-2026-88\nIssued 2026-03-06\nCurrency GBP\nPrint service 84.75\nDeposit received 20.00\nBALANCE DUE 64.75\nCustomer copy"
+  },
+  "page-04": {
+    "text": "Invoice\nISSUED BY BILL TO\nAmber Kite Works Lime Yard Lab\nInvoice number AK-0074\nIssue date 19 June 2026\nInvoice currency CAD\nBalance payable 1,248.09\nAccounts receivable copy"
+  },
+  "page-05": {
+    "text": "TAX INVOICE\nSpruce Canal Goods\nInvoice ID SC-6201\nInvoice date 2026-08-11\nCurrency AUD\nGross total 384.00\nAmount received 384.00\nAmount due 0.00\nSettlement record"
+  },
+  "page-06": {
+    "text": "PATTERN HOUSE\nInvoice\nAccount reference AC-8850\nInvoice number PH-2049\nPayment deadline 2026-11-09\nNet charge NZD 61.30\nAmount payable NZD 61.30\nAccounts receivable copy"
+  },
+  "page-07": {
+    "text": "Sales invoice\nWillow Tram Services\nReference WT-1095\nIssued July 3, 2026\nRepair service 878.50\nTax 8.79\nTotal due 887.29\nInternal copy / retain for payment"
+  },
+  "page-08": {
+    "text": "INVOICE\nElm Arc Materials\nInvoice: EA-0008 Issued: 2026-09-14\nDescription CHF\nBatch 612 Sheet stock 1'560.00\nVolume discount -156.00\nHandling 21.40\nTotal payable 1'425.40\nAccounts receivable copy",
+    "table_box": [40, 308, 855, 725],
+    "table": [["Description", "CHF"], ["Batch 612 Sheet stock", "1'560.00"], ["Volume discount", "-156.00"], ["Handling", "21.40"], ["Total payable", "1'425.40"]]
+  }
+}
