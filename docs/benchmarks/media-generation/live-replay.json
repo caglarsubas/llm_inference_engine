@@ -1,0 +1,90 @@
+{
+  "checked_utc": "2026-12-06T19:54:10.639494+00:00",
+  "worker_discovery": {
+    "http://127.0.0.1:8095": {
+      "unauthenticated_status": 401,
+      "authenticated_status": 200,
+      "models": [
+        {
+          "id": "Tongyi-MAI/Z-Image-Turbo",
+          "endpoint": "/v1/images/generations",
+          "tasks": [
+            "text-to-image"
+          ]
+        }
+      ]
+    },
+    "http://127.0.0.1:8096": {
+      "unauthenticated_status": 401,
+      "authenticated_status": 200,
+      "models": [
+        {
+          "id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "endpoint": "/v1/videos/generations",
+          "tasks": [
+            "text-to-video",
+            "image-to-video"
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case": "text-to-image",
+      "url": "http://127.0.0.1:8095/v1/images/generations",
+      "status": 200,
+      "observed_utc": "2026-12-06T19:47:53.685463+00:00",
+      "model": "Tongyi-MAI/Z-Image-Turbo",
+      "task": "text-to-image",
+      "seed": 42,
+      "http_seconds": 8.485,
+      "sha256": "c57aaab5f192c5b0ac0df403038efb45cf207e65a8afd28229794dd40d1662c3",
+      "byte_identical_to_reviewed_artifact": true,
+      "reviewed_receipt": "text-to-image.json",
+      "peak_memory": {
+        "mlx_peak_allocated_bytes": 6701029412,
+        "scope": "MLX active allocations during generation, including resident weights",
+        "process_peak_rss_bytes": 6379257856,
+        "process_peak_rss_scope": "worker process lifetime through PNG encoding"
+      }
+    },
+    {
+      "case": "publisher-cat",
+      "url": "http://127.0.0.1:8096/v1/videos/generations",
+      "status": 200,
+      "observed_utc": "2026-12-06T19:50:21.988819+00:00",
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "task": "text-to-video",
+      "seed": 42,
+      "http_seconds": 148.184,
+      "sha256": "2fca8d5dc2c2a231762928f4cd48d5c2777869dda5603d7832b08ca1c0cdefb9",
+      "byte_identical_to_reviewed_artifact": true,
+      "reviewed_receipt": "publisher-cat.json",
+      "peak_memory": {
+        "mode": "text_to_video",
+        "native_peak_rss_bytes": 9578315776,
+        "native_peak_memory_footprint_bytes": 3702431784
+      }
+    },
+    {
+      "case": "boat-on-ripples",
+      "url": "http://127.0.0.1:8096/v1/videos/generations",
+      "status": 200,
+      "observed_utc": "2026-12-06T19:54:02.830746+00:00",
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "task": "image-to-video",
+      "seed": 42,
+      "http_seconds": 220.646,
+      "sha256": "036ef9e008e7ce886c15e6d6bd4aece0aba4fda4d320c4252958c566d37ddefb",
+      "byte_identical_to_reviewed_artifact": true,
+      "reviewed_receipt": "boat-on-ripples.json",
+      "peak_memory": {
+        "mode": "image_to_video",
+        "conditioning_png_sha256": "c57aaab5f192c5b0ac0df403038efb45cf207e65a8afd28229794dd40d1662c3",
+        "native_peak_rss_bytes": 9578692608,
+        "native_peak_memory_footprint_bytes": 3726057608
+      }
+    }
+  ]
+}

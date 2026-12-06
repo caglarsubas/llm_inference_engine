@@ -1,0 +1,8 @@
+# Apple Silicon video worker and qualification client, Python 3.12
+fastapi==0.165.0
+httpx==0.29.0
+huggingface-hub==2.6.0
+pillow==13.0.0
+pydantic-settings==2.16.3
+structlog==26.1.0
+uvicorn==0.55.0

@@ -1,3 +1,4 @@
+from importlib import import_module
 from pathlib import PurePosixPath
 
 from fastapi.testclient import TestClient
@@ -64,3 +65,56 @@ def test_portfolio_route_obeys_auth_and_filters_without_loading_models(monkeypat
     assert all(entry["quality_evidence"]["source"].startswith("https://") for entry in entries)
     assert all(entry["downloads_30d"] >= 0 for entry in entries)
     assert client.get("/v1/model-portfolio?task=no-such-task").json()["entries"] == []
+
+
+def test_video_task_filters_and_wan_companion_files(monkeypatch):
+    monkeypatch.setattr(settings, "auth_enabled", False)
+    client = TestClient(app)
+    hybrid = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+    text_only = "Wan-AI/Wan2.2-T2V-A14B-Diffusers"
+    first_frame = "Wan-AI/Wan2.2-I2V-A14B-Diffusers"
+    for task, included, excluded in [
+        ("text-to-video", {hybrid, text_only, "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"}, first_frame),
+        ("image-to-video", {hybrid, first_frame, "OpenMOSS-Team/MOVA-360p"}, text_only),
+    ]:
+        response = client.get("/v1/model-portfolio", params={"task": task})
+        assert response.status_code == 200
+        rows = {entry["id"]: entry for entry in response.json()["entries"]}
+        assert included <= rows.keys()
+        assert {"MiniMaxAI/MiniMax-H3", "VideoRebirthAI/hyperflow-h3-flash"} <= rows.keys()
+        assert excluded not in rows
+        assert {entry["license"] for key, entry in rows.items() if key in included} == {"Apache-2.0"}
+        build = next(v for v in rows[hybrid]["variants"] if v["quantization"] == "Q4_K_S")
+        assert {f["path"] for f in build["files"]} == {
+            "Wan2.2-TI2V-5B-Q4_K_S.gguf", "VAE/Wan2.2_VAE.safetensors"
+        }
+    images = client.get("/v1/model-portfolio", params={"task": "text-to-image"}).json()["entries"]
+    assert {
+        "Tongyi-MAI/Z-Image-Turbo", "Qwen/Qwen-Image", "black-forest-labs/FLUX.1-schnell",
+        "black-forest-labs/FLUX.2-klein-4B", "OpenMOSS-Team/MOSS-Image-SFT",
+        "MiniMaxAI/MiniMax-H3-Image", "Qwen/Qwen-Image-2.1",
+    } <= {entry["id"] for entry in images}
+
+
+def test_catalog_publishes_worker_generation_routes(monkeypatch):
+    monkeypatch.setattr(settings, "auth_enabled", False)
+    response = TestClient(app).get("/v1/model-portfolio")
+    assert response.status_code == 200
+    entries = {e["id"]: e for e in response.json()["entries"] if "local_worker" in e}
+    expected = {
+        "Tongyi-MAI/Z-Image-Turbo": ("image_app", "/v1/images/generations"),
+        "Wan-AI/Wan2.2-TI2V-5B-Diffusers": ("video_app", "/v1/videos/generations"),
+    }
+    assert entries.keys() == expected.keys()
+    for model_id, (app_name, endpoint) in expected.items():
+        entry = entries[model_id]
+        assert entry["integration"] == "worker-required"
+        worker = entry["local_worker"]
+        assert worker == {
+            "asgi_app": f"inference_engine.media_worker:{app_name}",
+            "generation_endpoint": endpoint,
+        }
+        module, name = worker["asgi_app"].split(":")
+        paths = getattr(import_module(module), name).openapi()["paths"]
+        assert "post" in paths[worker["generation_endpoint"]]
+        assert "get" in paths["/v1/models"]

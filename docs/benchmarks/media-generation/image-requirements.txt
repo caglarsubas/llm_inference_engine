@@ -1,0 +1,10 @@
+# Apple Silicon image worker, Python 3.12
+fastapi==0.165.2
+huggingface-hub==1.33.0
+mflux==0.24.0
+mlx==0.32.5
+pillow==13.0.0
+pydantic-settings==2.16.4
+structlog==26.1.0
+transformers==5.24.1
+uvicorn==0.55.0

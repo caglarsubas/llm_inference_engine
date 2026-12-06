@@ -130,6 +130,12 @@ def test_variant_selection_fetches_only_verified_files(portfolio, monkeypatch, t
     row, = json.loads(capsys.readouterr().out)
     assert row["parent_id"] == "org/Encoder"
     assert row["size_bytes"] == sum(map(len, payloads.values()))
+    portfolio["popularity_observed_on"] = "2026-11-25"
+    assert cli.main(["variants", "org/Encoder", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["popularity_observed_on"] == "2026-11-25"
+    variant["popularity_observed_on"] = "2026-12-01"
+    assert cli.main(["variants", "org/Encoder", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["popularity_observed_on"] == "2026-12-01"
     for invalid in [["download", repo_id], ["download", repo_id, "--variant", "Q2"]]:
         with pytest.raises(SystemExit):
             cli.main(invalid)

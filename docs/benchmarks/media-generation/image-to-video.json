@@ -1,0 +1,250 @@
+{
+  "observed_utc": "2026-12-06T19:11:27.854241+00:00",
+  "endpoint": "/v1/videos/generations",
+  "request": {
+    "prompt": "The same red origami sailboat slowly drifts to the right on the blue water. Small ripples spread beside the boat. Preserve its folded red paper and the blue water, steady camera.",
+    "width": 832,
+    "height": 480,
+    "steps": 30,
+    "seed": 7,
+    "frames": 33,
+    "fps": 12,
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "image_file": "text-to-image.png",
+    "image_sha256": "c57aaab5f192c5b0ac0df403038efb45cf207e65a8afd28229794dd40d1662c3"
+  },
+  "status": 200,
+  "http_seconds": 229.339,
+  "result": {
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "seed": 7,
+    "task": "image-to-video",
+    "generation_seconds": 229.33,
+    "backend": {
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "revision": "b8fff7315c768468a5333511427288870b2e9635",
+      "base_model": "Wan-AI/Wan2.2-TI2V-5B",
+      "base_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+      "runtime": "stable-diffusion.cpp Metal",
+      "runtime_revision": "77b72a2efed78f55de26892c7e909cee001e8b83",
+      "quantization": "Q4_K_S transformer, Q4_K_M UMT5",
+      "sampling_profile": "native",
+      "negative_prompt": "\u8272\u8c03\u8273\u4e3d\uff0c\u8fc7\u66dd\uff0c\u9759\u6001\uff0c\u7ec6\u8282\u6a21\u7cca\u4e0d\u6e05\uff0c\u5b57\u5e55\uff0c\u98ce\u683c\uff0c\u4f5c\u54c1\uff0c\u753b\u4f5c\uff0c\u753b\u9762\uff0c\u9759\u6b62\uff0c\u6574\u4f53\u53d1\u7070\uff0c\u6700\u5dee\u8d28\u91cf\uff0c\u4f4e\u8d28\u91cf\uff0cJPEG\u538b\u7f29\u6b8b\u7559\uff0c\u4e11\u964b\u7684\uff0c\u6b8b\u7f3a\u7684\uff0c\u591a\u4f59\u7684\u624b\u6307\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u624b\u90e8\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u8138\u90e8\uff0c\u7578\u5f62\u7684\uff0c\u6bc1\u5bb9\u7684\uff0c\u5f62\u6001\u7578\u5f62\u7684\u80a2\u4f53\uff0c\u624b\u6307\u878d\u5408\uff0c\u9759\u6b62\u4e0d\u52a8\u7684\u753b\u9762\uff0c\u6742\u4e71\u7684\u80cc\u666f\uff0c\u4e09\u6761\u817f\uff0c\u80cc\u666f\u4eba\u5f88\u591a\uff0c\u5012\u7740\u8d70",
+      "video_autoencoder": "TAEHV Wan2.2",
+      "weights": [
+        {
+          "repo_id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "revision": "57437632ddd08bdcbd1508c866aa22e126ed51d2",
+          "filename": "Wan2.2-TI2V-5B-Q4_K_S.gguf",
+          "sha256": "ab4195ecd022e57455672771d8ec14c2589efc9ddd6b96c3578fbb326797bdbb"
+        },
+        {
+          "repo_id": "city96/umt5-xxl-encoder-gguf",
+          "revision": "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7",
+          "filename": "umt5-xxl-encoder-Q4_K_M.gguf",
+          "sha256": "17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40"
+        },
+        {
+          "repo_id": "madebyollin/taehv",
+          "revision": "9055eee0391548d1787938d040a161cbe396bf98",
+          "filename": "safetensors/taew2_2.safetensors",
+          "sha256": "b84609b2a133d48434bd9636bfcb44bf05168dc436e2d3cecf26256faa1f5325"
+        }
+      ],
+      "sampler": "euler",
+      "flow_shift": 3.0,
+      "cfg_scale": 6.0,
+      "last_run": {
+        "mode": "image_to_video",
+        "conditioning_png_sha256": "c57aaab5f192c5b0ac0df403038efb45cf207e65a8afd28229794dd40d1662c3",
+        "native_peak_rss_bytes": 9581559808,
+        "native_peak_memory_footprint_bytes": 3743195272
+      }
+    }
+  },
+  "artifact": "image-to-video.mp4",
+  "artifact_bytes": 229902,
+  "sha256": "4f63234e2a75622dc6f69954ab792a7699c48fff970f58c6668f8b246a15dba1",
+  "checks": {
+    "mp4_h264": true,
+    "requested_shape": true,
+    "frame_count": true,
+    "frame_rate": true,
+    "motion": true,
+    "conditioning": true,
+    "auth_required": true,
+    "discoverable": true,
+    "correct_model": true,
+    "correct_task": true,
+    "correct_seed": true,
+    "mime": true
+  },
+  "decoded": {
+    "codec": "h264",
+    "size": [
+      832,
+      480
+    ],
+    "duration_seconds": 2.75,
+    "fps": "12/1",
+    "decoded_frames": 33,
+    "distinct_frames": 33,
+    "first_last_rgb_mae": 9.373,
+    "mean_adjacent_rgb_mae": 2.735,
+    "subject_motion": {
+      "subject": "red boat",
+      "expected_direction": "right",
+      "color_centroids_px": [
+        [
+          374.21,
+          327.18
+        ],
+        [
+          372.87,
+          327.39
+        ],
+        [
+          372.86,
+          327.52
+        ],
+        [
+          374.38,
+          327.67
+        ],
+        [
+          374.17,
+          328.33
+        ],
+        [
+          371.71,
+          327.75
+        ],
+        [
+          372.26,
+          327.41
+        ],
+        [
+          368.35,
+          327.65
+        ],
+        [
+          369.02,
+          326.36
+        ],
+        [
+          363.23,
+          326.03
+        ],
+        [
+          363.89,
+          326.07
+        ],
+        [
+          362.13,
+          326.86
+        ],
+        [
+          361.72,
+          327.53
+        ],
+        [
+          357.51,
+          327.94
+        ],
+        [
+          352.97,
+          329.89
+        ],
+        [
+          350.37,
+          331.29
+        ],
+        [
+          349.67,
+          331.86
+        ],
+        [
+          345.59,
+          331.47
+        ],
+        [
+          343.18,
+          331.43
+        ],
+        [
+          342.2,
+          331.92
+        ],
+        [
+          341.44,
+          332.37
+        ],
+        [
+          340.96,
+          331.7
+        ],
+        [
+          340.22,
+          331.84
+        ],
+        [
+          340.45,
+          332.44
+        ],
+        [
+          340.49,
+          333.03
+        ],
+        [
+          340.24,
+          332.61
+        ],
+        [
+          341.09,
+          332.45
+        ],
+        [
+          339.42,
+          332.44
+        ],
+        [
+          337.64,
+          332.89
+        ],
+        [
+          336.73,
+          333.49
+        ],
+        [
+          336.67,
+          334.15
+        ],
+        [
+          336.16,
+          334.72
+        ],
+        [
+          335.78,
+          335.09
+        ]
+      ],
+      "detected_frames": 33,
+      "minimum_detected_fraction": 0.8,
+      "minimum_rightward_displacement_px": 12.48,
+      "endpoint_dx_px": -38.42,
+      "linear_fit_dx_px": -46.06
+    },
+    "source_to_first_frame_rgb_mae": 2.572
+  },
+  "technical_passed": true,
+  "semantic_checks": {
+    "subject_moves_right": false
+  },
+  "passed": false,
+  "visual_review": {
+    "artifact_sha256": "4f63234e2a75622dc6f69954ab792a7699c48fff970f58c6668f8b246a15dba1",
+    "passed": false,
+    "observations": "The source boat remains recognizable, with concentric ripples to its left. It does not drift right."
+  },
+  "qualified": false
+}
