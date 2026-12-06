@@ -15,6 +15,8 @@ Browse the catalog with
 `GET /v1/model-portfolio` or `uv run python scripts/model_portfolio.py`.
 Use the `data` array from `GET /v1/models` to see which models a deployment can serve.
 
+The local media workers serve Z-Image-Turbo for image generation and Wan 2.2 TI2V-5B for text- or image-conditioned video. [Worker setup, samples and qualification results](docs/benchmarks/media-generation/README.md)
+
 ## Why this stack
 
 Synthesised from the multi-LLM guide (GPT, Claude, Gemini, Grok all converge on the same shape):

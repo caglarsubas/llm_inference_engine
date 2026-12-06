@@ -1,0 +1,246 @@
+{
+  "qualification_case": "text-to-video",
+  "http_task": "text-to-video",
+  "observed_utc": "2026-12-06T19:14:59.694027+00:00",
+  "endpoint": "/v1/videos/generations",
+  "request": {
+    "prompt": "A single bright yellow tennis ball rolls slowly from left to right across a blue tabletop in a studio. Side view, stationary camera, continuous shot, soft shadows.",
+    "width": 832,
+    "height": 480,
+    "steps": 30,
+    "seed": 7,
+    "frames": 33,
+    "fps": 12
+  },
+  "status": 200,
+  "http_seconds": 210.416,
+  "result": {
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "seed": 7,
+    "task": "text-to-video",
+    "generation_seconds": 210.414,
+    "backend": {
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "revision": "b8fff7315c768468a5333511427288870b2e9635",
+      "base_model": "Wan-AI/Wan2.2-TI2V-5B",
+      "base_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+      "runtime": "stable-diffusion.cpp Metal",
+      "runtime_revision": "77b72a2efed78f55de26892c7e909cee001e8b83",
+      "quantization": "Q4_K_S transformer, Q4_K_M UMT5",
+      "sampling_profile": "native",
+      "negative_prompt": "\u8272\u8c03\u8273\u4e3d\uff0c\u8fc7\u66dd\uff0c\u9759\u6001\uff0c\u7ec6\u8282\u6a21\u7cca\u4e0d\u6e05\uff0c\u5b57\u5e55\uff0c\u98ce\u683c\uff0c\u4f5c\u54c1\uff0c\u753b\u4f5c\uff0c\u753b\u9762\uff0c\u9759\u6b62\uff0c\u6574\u4f53\u53d1\u7070\uff0c\u6700\u5dee\u8d28\u91cf\uff0c\u4f4e\u8d28\u91cf\uff0cJPEG\u538b\u7f29\u6b8b\u7559\uff0c\u4e11\u964b\u7684\uff0c\u6b8b\u7f3a\u7684\uff0c\u591a\u4f59\u7684\u624b\u6307\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u624b\u90e8\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u8138\u90e8\uff0c\u7578\u5f62\u7684\uff0c\u6bc1\u5bb9\u7684\uff0c\u5f62\u6001\u7578\u5f62\u7684\u80a2\u4f53\uff0c\u624b\u6307\u878d\u5408\uff0c\u9759\u6b62\u4e0d\u52a8\u7684\u753b\u9762\uff0c\u6742\u4e71\u7684\u80cc\u666f\uff0c\u4e09\u6761\u817f\uff0c\u80cc\u666f\u4eba\u5f88\u591a\uff0c\u5012\u7740\u8d70",
+      "video_autoencoder": "TAEHV Wan2.2",
+      "weights": [
+        {
+          "repo_id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "revision": "57437632ddd08bdcbd1508c866aa22e126ed51d2",
+          "filename": "Wan2.2-TI2V-5B-Q4_K_S.gguf",
+          "sha256": "ab4195ecd022e57455672771d8ec14c2589efc9ddd6b96c3578fbb326797bdbb"
+        },
+        {
+          "repo_id": "city96/umt5-xxl-encoder-gguf",
+          "revision": "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7",
+          "filename": "umt5-xxl-encoder-Q4_K_M.gguf",
+          "sha256": "17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40"
+        },
+        {
+          "repo_id": "madebyollin/taehv",
+          "revision": "9055eee0391548d1787938d040a161cbe396bf98",
+          "filename": "safetensors/taew2_2.safetensors",
+          "sha256": "b84609b2a133d48434bd9636bfcb44bf05168dc436e2d3cecf26256faa1f5325"
+        }
+      ],
+      "sampler": "euler",
+      "flow_shift": 3.0,
+      "cfg_scale": 6.0,
+      "last_run": {
+        "mode": "text_to_video",
+        "native_peak_rss_bytes": 9563963392,
+        "native_peak_memory_footprint_bytes": 3695484944
+      }
+    }
+  },
+  "artifact": "text-to-video.mp4",
+  "artifact_bytes": 97577,
+  "sha256": "74d6e03d069ac8fb96f8e14be98f666719a1feb0ea494660f4d752e02452a29b",
+  "checks": {
+    "mp4_h264": true,
+    "requested_shape": true,
+    "frame_count": true,
+    "frame_rate": true,
+    "motion": true,
+    "auth_required": true,
+    "discoverable": true,
+    "correct_model": true,
+    "correct_task": true,
+    "correct_seed": true,
+    "mime": true
+  },
+  "decoded": {
+    "codec": "h264",
+    "size": [
+      832,
+      480
+    ],
+    "duration_seconds": 2.75,
+    "fps": "12/1",
+    "decoded_frames": 33,
+    "distinct_frames": 33,
+    "first_last_rgb_mae": 4.178,
+    "mean_adjacent_rgb_mae": 0.67,
+    "subject_motion": {
+      "subject": "yellow ball",
+      "expected_direction": "right",
+      "color_centroids_px": [
+        [
+          427.22,
+          157.59
+        ],
+        [
+          429.89,
+          159.82
+        ],
+        [
+          431.64,
+          159.78
+        ],
+        [
+          428.85,
+          156.29
+        ],
+        [
+          428.52,
+          156.2
+        ],
+        [
+          427.0,
+          159.59
+        ],
+        [
+          427.2,
+          159.8
+        ],
+        [
+          427.33,
+          160.12
+        ],
+        [
+          427.47,
+          159.93
+        ],
+        [
+          427.61,
+          159.58
+        ],
+        [
+          427.91,
+          158.94
+        ],
+        [
+          428.77,
+          158.18
+        ],
+        [
+          428.22,
+          158.49
+        ],
+        [
+          426.6,
+          159.83
+        ],
+        [
+          426.14,
+          159.73
+        ],
+        [
+          426.2,
+          159.7
+        ],
+        [
+          425.9,
+          159.2
+        ],
+        [
+          426.29,
+          159.8
+        ],
+        [
+          426.4,
+          160.02
+        ],
+        [
+          426.45,
+          159.98
+        ],
+        [
+          426.39,
+          160.21
+        ],
+        [
+          426.76,
+          159.44
+        ],
+        [
+          425.98,
+          159.22
+        ],
+        [
+          426.26,
+          158.67
+        ],
+        [
+          425.72,
+          159.05
+        ],
+        [
+          425.14,
+          159.74
+        ],
+        [
+          424.6,
+          160.26
+        ],
+        [
+          424.2,
+          160.35
+        ],
+        [
+          424.11,
+          160.37
+        ],
+        [
+          424.6,
+          160.41
+        ],
+        [
+          425.43,
+          159.87
+        ],
+        [
+          426.43,
+          159.56
+        ],
+        [
+          425.71,
+          159.95
+        ]
+      ],
+      "detected_frames": 33,
+      "minimum_detected_fraction": 0.8,
+      "minimum_rightward_displacement_px": 12.48,
+      "endpoint_dx_px": -1.51,
+      "linear_fit_dx_px": -4.28
+    }
+  },
+  "technical_passed": true,
+  "semantic_checks": {
+    "subject_moves_right": false
+  },
+  "passed": false,
+  "visual_review": {
+    "artifact_sha256": "74d6e03d069ac8fb96f8e14be98f666719a1feb0ea494660f4d752e02452a29b",
+    "passed": false,
+    "observations": "The tennis ball stays near the same horizontal position, with a small dark artifact emerging at the end. The requested roll is absent."
+  },
+  "qualified": false
+}

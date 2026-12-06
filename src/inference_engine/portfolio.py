@@ -40,6 +40,7 @@ class PortfolioVariant(BaseModel):
     runtime_note: str
     files: list[VariantFile] = Field(min_length=1)
     downloads_30d: int | None = Field(default=None, ge=0)
+    popularity_observed_on: date | None = None
 
     @computed_field
     @property
@@ -50,6 +51,15 @@ class PortfolioVariant(BaseModel):
     @property
     def source(self) -> str:
         return f"https://huggingface.co/{self.repo_id}/tree/{self.revision}"
+
+
+class LocalWorker(BaseModel):
+    """Packaged worker entry point and generation path relative to its own base URL."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    asgi_app: str = Field(pattern=r"^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*:[A-Za-z_]\w*$")
+    generation_endpoint: str = Field(pattern=r"^/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$")
 
 
 class PortfolioEntry(BaseModel):
@@ -67,10 +77,12 @@ class PortfolioEntry(BaseModel):
     architecture: str
     description: str
     integration: Literal["ollama", "chat-upstream", "worker-required", "standalone-asset"]
+    local_worker: LocalWorker | None = None
     ollama_tag: str | None = None
     artifact_files: list[str] | None = None
     sources: list[str] = Field(default_factory=list)
     downloads_30d: int | None = Field(default=None, ge=0)
+    popularity_observed_on: date | None = None
     quality_evidence: QualityEvidence | None = None
     variants: list[PortfolioVariant] = Field(default_factory=list)
 

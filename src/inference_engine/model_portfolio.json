@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-25",
+  "reviewed_on": "2026-12-06",
   "popularity_observed_on": "2026-11-25",
   "entries": [
     {
@@ -74,6 +74,8 @@
       "release": "2026-08",
       "tasks": [
         "video-generation",
+        "text-to-video",
+        "image-to-video",
         "audio-generation"
       ],
       "inputs": [
@@ -145,6 +147,8 @@
       "release": "2026-08",
       "tasks": [
         "video-generation",
+        "text-to-video",
+        "image-to-video",
         "audio-generation"
       ],
       "inputs": [
@@ -592,12 +596,46 @@
       "downloads_30d": 35333887
     },
     {
+      "id": "black-forest-labs/FLUX.1-schnell",
+      "revision": "169573f54945f633efbe126a40a5676b4228363c",
+      "family": "FLUX.1",
+      "release": "2024-08",
+      "tasks": [
+        "image-generation",
+        "text-to-image"
+      ],
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "image"
+      ],
+      "license": "Apache-2.0",
+      "size": "12B diffusion transformer",
+      "architecture": "Rectified flow transformer distilled using latent adversarial diffusion",
+      "description": "Generate an image in one to four denoising steps. Hugging Face requires its access form for the weights.",
+      "integration": "worker-required",
+      "sources": [
+        "https://github.com/black-forest-labs/flux"
+      ],
+      "quality_evidence": {
+        "use_case": "Low-step text-to-image generation.",
+        "result": "Black Forest Labs demonstrates a four-step Diffusers run with classifier-free guidance disabled.",
+        "limitation": "The published example gives a step count. Prompt adherence varies with phrasing and requires evaluation on the target workload.",
+        "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell#diffusers",
+        "provenance": "publisher"
+      },
+      "downloads_30d": 299625,
+      "popularity_observed_on": "2026-12-06"
+    },
+    {
       "id": "black-forest-labs/FLUX.2-klein-4B",
       "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
       "family": "FLUX.2 klein",
       "release": "2026-01",
       "tasks": [
         "image-generation",
+        "text-to-image",
         "image-editing"
       ],
       "inputs": [
@@ -755,6 +793,7 @@
       "release": "2026-11",
       "tasks": [
         "image-generation",
+        "text-to-image",
         "image-editing"
       ],
       "inputs": [
@@ -811,6 +850,7 @@
       "release": "2026-11",
       "tasks": [
         "image-generation",
+        "text-to-image",
         "image-editing"
       ],
       "inputs": [
@@ -7302,6 +7342,8 @@
       "release": "2026-08",
       "tasks": [
         "video-generation",
+        "text-to-video",
+        "image-to-video",
         "audio-generation"
       ],
       "inputs": [
@@ -7468,6 +7510,7 @@
       "release": "2026-11",
       "tasks": [
         "image-generation",
+        "text-to-image",
         "image-editing"
       ],
       "inputs": [
@@ -9660,7 +9703,8 @@
       "family": "MOSS-Image",
       "release": "2026-10",
       "tasks": [
-        "image-generation"
+        "image-generation",
+        "text-to-image"
       ],
       "inputs": [
         "text"
@@ -9737,6 +9781,42 @@
           "downloads_30d": 331833
         }
       ]
+    },
+    {
+      "id": "OpenMOSS-Team/MOVA-360p",
+      "revision": "eab4aa91d6d5eb515e259a0c8533c90062b117a5",
+      "family": "MOVA",
+      "release": "2026-01",
+      "tasks": [
+        "video-generation",
+        "image-to-video",
+        "audio-generation"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "video",
+        "audio"
+      ],
+      "license": "Apache-2.0",
+      "size": "32B total, 18B active",
+      "architecture": "Audio and video diffusion towers connected by bidirectional cross-attention, with mixture-of-experts video denoising",
+      "description": "Animate a first-frame image and jointly generate speech, sound effects and video from the prompt.",
+      "integration": "worker-required",
+      "sources": [
+        "https://github.com/OpenMOSS/MOVA"
+      ],
+      "quality_evidence": {
+        "use_case": "Synchronized audio and video conditioned on an image and a prompt.",
+        "result": "On Verse-Bench, Table 4 reports DeSync of 0.351 (lower is better) and lip-sync confidence of 7.800 with dual classifier-free guidance at 3.5.",
+        "limitation": "The same setting increases multi-speaker character error rate from 0.177 to 0.247 compared with the 1.0 baseline.",
+        "source": "https://arxiv.org/html/2602.08794v1#S6.T4",
+        "provenance": "publisher"
+      },
+      "downloads_30d": 239335,
+      "popularity_observed_on": "2026-12-06"
     },
     {
       "id": "OpenYourMind/OpenYourMind-NVIDIA-Nemotron-3-Ultra-550B-A55B-abliterated-uncensored-NVFP4",
@@ -11709,12 +11789,46 @@
       ]
     },
     {
+      "id": "Qwen/Qwen-Image",
+      "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+      "family": "Qwen-Image",
+      "release": "2025-08",
+      "tasks": [
+        "image-generation",
+        "text-to-image"
+      ],
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "image"
+      ],
+      "license": "Apache-2.0",
+      "size": "20B diffusion transformer",
+      "architecture": "Multimodal diffusion transformer",
+      "description": "Render images from text prompts, including English and Chinese lettering.",
+      "integration": "worker-required",
+      "sources": [
+        "https://github.com/QwenLM/Qwen-Image"
+      ],
+      "quality_evidence": {
+        "use_case": "Object composition in text-to-image generation.",
+        "result": "Table 4 reports an overall GenEval score of 0.87 for Qwen-Image on object counts, attributes and spatial relationships.",
+        "limitation": "GenEval tests compositions with short prompts. Typography and layout need separate evaluation.",
+        "source": "https://arxiv.org/html/2508.02324v1#S5.T4",
+        "provenance": "publisher"
+      },
+      "downloads_30d": 404918,
+      "popularity_observed_on": "2026-12-06"
+    },
+    {
       "id": "Qwen/Qwen-Image-2.1",
       "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
       "family": "Qwen Image",
       "release": "2026-09",
       "tasks": [
         "image-generation",
+        "text-to-image",
         "image-editing"
       ],
       "inputs": [
@@ -11872,6 +11986,7 @@
       "release": "2026-10",
       "tasks": [
         "image-generation",
+        "text-to-image",
         "image-editing"
       ],
       "inputs": [
@@ -21137,7 +21252,8 @@
       "family": "Z-Image",
       "release": "2025-11",
       "tasks": [
-        "image-generation"
+        "image-generation",
+        "text-to-image"
       ],
       "inputs": [
         "text"
@@ -21150,6 +21266,10 @@
       "architecture": "Distilled single-stream diffusion transformer",
       "description": "Generate images from English or Chinese prompts in eight denoiser evaluations.",
       "integration": "worker-required",
+      "local_worker": {
+        "asgi_app": "inference_engine.media_worker:image_app",
+        "generation_endpoint": "/v1/images/generations"
+      },
       "sources": [
         "https://github.com/Tongyi-MAI/Z-Image"
       ],
@@ -21319,6 +21439,84 @@
             }
           ],
           "downloads_30d": 2662
+        },
+        {
+          "repo_id": "mflux-community/z-image-turbo-mflux-q4",
+          "revision": "f427e257d8e6ffa03edd4d9ac554a05809da456c",
+          "license": "Apache-2.0",
+          "format": "mlx",
+          "quantization": "Q4",
+          "runtime_note": "MFlux 4-bit MLX conversion for Apple Silicon. Includes the text encoder, tokenizer, image transformer and VAE. Load with the z-image-turbo base-model configuration.",
+          "files": [
+            {
+              "path": "text_encoder/0.safetensors",
+              "size_bytes": 2135435241,
+              "sha256": "ecf4b7e89098b92e79e8910ff6ddef8e7fbc1c5d6dffc930faf903bde06c9d07",
+              "role": "weights"
+            },
+            {
+              "path": "text_encoder/1.safetensors",
+              "size_bytes": 127582075,
+              "sha256": "8b32bbec7881a83ca6f9de71c131c20881447e31f1d46cebb2d3720591026be8",
+              "role": "weights"
+            },
+            {
+              "path": "text_encoder/model.safetensors.index.json",
+              "size_bytes": 51332,
+              "sha256": "0beda6f2b898d2aacce9f9adfa2708b9b8afb55e88f222bb68c9b7c64c6be741",
+              "role": "configuration"
+            },
+            {
+              "path": "tokenizer/chat_template.jinja",
+              "size_bytes": 4168,
+              "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+              "role": "tokenizer"
+            },
+            {
+              "path": "tokenizer/tokenizer.json",
+              "size_bytes": 11422650,
+              "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+              "role": "tokenizer"
+            },
+            {
+              "path": "tokenizer/tokenizer_config.json",
+              "size_bytes": 692,
+              "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95",
+              "role": "tokenizer"
+            },
+            {
+              "path": "transformer/0.safetensors",
+              "size_bytes": 2140225820,
+              "sha256": "6dd1c55ab672d2148171b13b9c6e719465aecf12743ccb6d97d5ee1978f7e9ba",
+              "role": "weights"
+            },
+            {
+              "path": "transformer/1.safetensors",
+              "size_bytes": 1323528823,
+              "sha256": "135062103c799495abe92f9966b163f39498b590a2244954679c0d709acb8b61",
+              "role": "weights"
+            },
+            {
+              "path": "transformer/model.safetensors.index.json",
+              "size_bytes": 61606,
+              "sha256": "0df7a81a99805452f75e45a9887b1d5fcb9fd99dca8da23878f242abdb708f5e",
+              "role": "configuration"
+            },
+            {
+              "path": "vae/0.safetensors",
+              "size_bytes": 164654177,
+              "sha256": "531f8197f218382e2f5d300bee1a0b42edbc50ad7f181e37e994b9d1ca471a58",
+              "role": "weights"
+            },
+            {
+              "path": "vae/model.safetensors.index.json",
+              "size_bytes": 17378,
+              "sha256": "ba128a93e6b3c2272c89d77a9df440d22b5ab558855884fc7cd02d1392c617bb",
+              "role": "configuration"
+            }
+          ],
+          "downloads_30d": 72247,
+          "popularity_observed_on": "2026-12-06"
         }
       ]
     },
@@ -21329,6 +21527,8 @@
       "release": "2026-11",
       "tasks": [
         "video-generation",
+        "text-to-video",
+        "image-to-video",
         "audio-generation"
       ],
       "inputs": [
@@ -21417,6 +21617,171 @@
         "provenance": "independent"
       },
       "downloads_30d": 101618
+    },
+    {
+      "id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+      "family": "Wan 2.1",
+      "release": "2025-03",
+      "tasks": [
+        "video-generation",
+        "text-to-video"
+      ],
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "license": "Apache-2.0",
+      "size": "1.3B diffusion transformer",
+      "architecture": "Dense video diffusion transformer with a causal video VAE",
+      "description": "Generate short silent video from a text prompt at the recommended 480p resolution.",
+      "integration": "worker-required",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.1"
+      ],
+      "quality_evidence": {
+        "use_case": "Text-to-video generation on consumer GPUs.",
+        "result": "The publisher reports about four minutes on an RTX 4090 for a five-second 480p clip and a memory requirement of 8.19 GB.",
+        "limitation": "The publisher reports less stable results at 720p and recommends 480p. The timing applies to its CUDA implementation.",
+        "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/blob/0fad780a534b6463e45facd96134c9f345acfa5b/README.md",
+        "provenance": "publisher"
+      },
+      "downloads_30d": 450454,
+      "popularity_observed_on": "2026-12-06"
+    },
+    {
+      "id": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+      "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+      "family": "Wan 2.2",
+      "release": "2025-07",
+      "tasks": [
+        "video-generation",
+        "image-to-video"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "license": "Apache-2.0",
+      "size": "27B total, 14B active per denoising step",
+      "architecture": "Diffusion transformer with separate high-noise and low-noise experts",
+      "description": "Animate a supplied image using a text prompt at 480p or 720p.",
+      "integration": "worker-required",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2"
+      ],
+      "quality_evidence": {
+        "use_case": "Image-conditioned motion and scene continuity.",
+        "result": "The publisher demonstrates image-conditioned generation at 1280×720 and reports improved camera stability on stylized scenes.",
+        "limitation": "The camera-stability observation is qualitative. The example uses an input image and an 80 GB GPU.",
+        "source": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers/blob/596658fd9ca6b7b71d5057529bbf319ecbc61d74/README.md",
+        "provenance": "publisher"
+      },
+      "downloads_30d": 195903,
+      "popularity_observed_on": "2026-12-06"
+    },
+    {
+      "id": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+      "revision": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+      "family": "Wan 2.2",
+      "release": "2025-07",
+      "tasks": [
+        "video-generation",
+        "text-to-video"
+      ],
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "license": "Apache-2.0",
+      "size": "27B total, 14B active per denoising step",
+      "architecture": "Diffusion transformer with separate high-noise and low-noise experts",
+      "description": "Generate silent video at 480p or 720p from text.",
+      "integration": "worker-required",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2"
+      ],
+      "quality_evidence": {
+        "use_case": "Prompt-driven 480p or 720p video.",
+        "result": "The publisher demonstrates single-GPU 1280×720 text-to-video inference. Its MoE ablation reports lower validation loss with both Wan 2.2 experts.",
+        "limitation": "The reference single-GPU configuration specifies at least 80 GB of VRAM. Validation loss does not measure motion quality for a user prompt.",
+        "source": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers/blob/5be7df9619b54f4e2667b2755bc6a756675b5cd7/README.md",
+        "provenance": "publisher"
+      },
+      "downloads_30d": 207285,
+      "popularity_observed_on": "2026-12-06"
+    },
+    {
+      "id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "revision": "b8fff7315c768468a5333511427288870b2e9635",
+      "family": "Wan 2.2",
+      "release": "2025-07",
+      "tasks": [
+        "video-generation",
+        "text-to-video",
+        "image-to-video"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "license": "Apache-2.0",
+      "size": "5B diffusion transformer",
+      "architecture": "Dense video diffusion transformer with a temporally and spatially compressed Wan2.2 VAE",
+      "description": "Generate silent video from a prompt alone or animate a supplied first frame.",
+      "integration": "worker-required",
+      "local_worker": {
+        "asgi_app": "inference_engine.media_worker:video_app",
+        "generation_endpoint": "/v1/videos/generations"
+      },
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2"
+      ],
+      "quality_evidence": {
+        "use_case": "Text-to-video and first-frame image-to-video on a single GPU.",
+        "result": "Wan reports generating a five-second 720p-class clip in under nine minutes on a consumer GPU. Both input modes use the same checkpoint at 24 fps.",
+        "limitation": "The publisher uses 1280×704 or 704×1280 for this preset. Its 24 GB RTX 4090 instructions use offloading.",
+        "source": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/blob/b8fff7315c768468a5333511427288870b2e9635/README.md",
+        "provenance": "publisher"
+      },
+      "downloads_30d": 222938,
+      "popularity_observed_on": "2026-12-06",
+      "variants": [
+        {
+          "repo_id": "unsloth/Wan2.2-TI2V-5B-GGUF",
+          "revision": "b5c2a3816e7056e57e200f6be726fb36ce523b49",
+          "license": "Apache-2.0",
+          "format": "gguf",
+          "quantization": "Q4_K_S",
+          "runtime_note": "QuantStack conversion mirrored by Unsloth. Includes the quantized denoiser and Wan2.2 VAE. Supply a compatible UMT5-XXL text encoder. Diffusers also loads tokenizer files from the pinned parent checkpoint. See the portfolio guide for the stable-diffusion.cpp encoder.",
+          "files": [
+            {
+              "path": "Wan2.2-TI2V-5B-Q4_K_S.gguf",
+              "size_bytes": 3116380512,
+              "sha256": "ab4195ecd022e57455672771d8ec14c2589efc9ddd6b96c3578fbb326797bdbb",
+              "role": "diffusion-component"
+            },
+            {
+              "path": "VAE/Wan2.2_VAE.safetensors",
+              "size_bytes": 1409400960,
+              "sha256": "e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156",
+              "role": "vae"
+            }
+          ],
+          "downloads_30d": 345893,
+          "popularity_observed_on": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "webmp3/Sakura-MiniMax-H3-Uncensored-GGUF",

@@ -1,0 +1,80 @@
+{
+  "qualification_case": "text-to-image",
+  "http_task": "text-to-image",
+  "observed_utc": "2026-12-06T19:22:07.146756+00:00",
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "prompt": "A photograph of a single bright red origami sailboat, floating on calm blue water. The entire little paper boat is visible in profile in the center of the frame, with clear folded paper edges and a reflection on the water. No writing.",
+    "width": 832,
+    "height": 480,
+    "steps": 8,
+    "seed": 42
+  },
+  "status": 200,
+  "http_seconds": 4.546,
+  "result": {
+    "model": "Tongyi-MAI/Z-Image-Turbo",
+    "seed": 42,
+    "task": "text-to-image",
+    "generation_seconds": 4.543,
+    "backend": {
+      "model": "Tongyi-MAI/Z-Image-Turbo",
+      "model_revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+      "artifact_id": "mflux-community/z-image-turbo-mflux-q4",
+      "artifact_revision": "f427e257d8e6ffa03edd4d9ac554a05809da456c",
+      "backend": "mflux",
+      "backend_version": "0.24.0",
+      "mlx_version": "0.32.5",
+      "quantization": "MLX 4-bit",
+      "last_run": {
+        "mlx_peak_allocated_bytes": 6806062748,
+        "scope": "MLX active allocations during generation, including resident weights",
+        "process_peak_rss_bytes": 6377553920,
+        "process_peak_rss_scope": "worker process lifetime through PNG encoding"
+      }
+    }
+  },
+  "artifact": "text-to-image.png",
+  "artifact_bytes": 422327,
+  "sha256": "c57aaab5f192c5b0ac0df403038efb45cf207e65a8afd28229794dd40d1662c3",
+  "checks": {
+    "png": true,
+    "requested_shape": true,
+    "nonuniform": true,
+    "auth_required": true,
+    "discoverable": true,
+    "correct_model": true,
+    "correct_task": true,
+    "correct_seed": true,
+    "mime": true
+  },
+  "decoded": {
+    "format": "PNG",
+    "size": [
+      832,
+      480
+    ],
+    "rgb_standard_deviation": [
+      44.385643874232365,
+      51.950867121149216,
+      63.83976638855488
+    ],
+    "sailboat_colors": {
+      "center_red_fraction": 0.26128,
+      "left_blue_fraction": 0.97702,
+      "right_blue_fraction": 0.96407
+    }
+  },
+  "technical_passed": true,
+  "semantic_checks": {
+    "red_subject_in_center": true,
+    "surrounding_blue": true
+  },
+  "passed": true,
+  "qualified": true,
+  "visual_review": {
+    "artifact_sha256": "c57aaab5f192c5b0ac0df403038efb45cf207e65a8afd28229794dd40d1662c3",
+    "passed": true,
+    "observations": "One centered red folded-paper boat with legible creases and a reflection on calm blue water. No lettering."
+  }
+}

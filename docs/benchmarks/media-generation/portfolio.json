@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-06T19:44:14.945489+00:00",
+  "deployment": "isolated branch gateway and local media workers",
+  "portfolio_entries": 202,
+  "selected_builds": 236,
+  "task_counts": {
+    "text-to-image": 10,
+    "text-to-video": 7,
+    "image-to-video": 7
+  },
+  "workers": {
+    "Tongyi-MAI/Z-Image-Turbo": {
+      "portfolio_worker": {
+        "asgi_app": "inference_engine.media_worker:image_app",
+        "generation_endpoint": "/v1/images/generations"
+      },
+      "worker_discovery": {
+        "id": "Tongyi-MAI/Z-Image-Turbo",
+        "endpoint": "/v1/images/generations",
+        "tasks": [
+          "text-to-image"
+        ]
+      }
+    },
+    "Wan-AI/Wan2.2-TI2V-5B-Diffusers": {
+      "portfolio_worker": {
+        "asgi_app": "inference_engine.media_worker:video_app",
+        "generation_endpoint": "/v1/videos/generations"
+      },
+      "worker_discovery": {
+        "id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+        "endpoint": "/v1/videos/generations",
+        "tasks": [
+          "text-to-video",
+          "image-to-video"
+        ]
+      }
+    }
+  }
+}
