@@ -11,6 +11,10 @@ CERTIFIED_MODEL_WORKLOAD_SURFACE = "onion-model-plane-workload-v1"
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
+    media_image_worker_port: int | None = Field(default=None, ge=1, le=65535)
+    media_video_worker_port: int | None = Field(default=None, ge=1, le=65535)
+    media_worker_token_file: Path | None = None
+
     ollama_models_dir: Path = Field(
         default=Path.home() / ".cache" / "inference_engine" / "ollama",
         description="Root of the Ollama-format model store (contains 'manifests' and 'blobs').",
