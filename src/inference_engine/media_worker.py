@@ -127,20 +127,24 @@ def render(backend, job):
     }
 
 
+def requires_governed_serving() -> bool:
+    return (
+        settings.model_routing_policy_required
+        or settings.model_routing_policy_file.exists()
+        or settings.model_routing_last_known_good_file.exists()
+        or settings.model_plane_workload_surface != "unrestricted"
+        or settings.model_plane_runtime_control_enabled
+        or settings.guardrail_enabled
+        or bool(settings.guardrail_endpoint.strip())
+    )
+
+
 def create_app(module_name: str, video: bool) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
         if not settings.auth_enabled:
             raise RuntimeError("media workers require AUTH_ENABLED=true")
-        if (
-            settings.model_routing_policy_required
-            or settings.model_routing_policy_file.exists()
-            or settings.model_routing_last_known_good_file.exists()
-            or settings.model_plane_workload_surface != "unrestricted"
-            or settings.model_plane_runtime_control_enabled
-            or settings.guardrail_enabled
-            or settings.guardrail_endpoint.strip()
-        ):
+        if requires_governed_serving():
             raise RuntimeError("media workers require an unrestricted standalone deployment")
         load_keys()
         module = import_module(module_name, __package__)

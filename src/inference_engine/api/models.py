@@ -20,6 +20,7 @@ from ..registry import (
 from ..response_normalize import infer_model_capabilities
 from ..schemas import ModelCatalog, ModelCatalogEntry, ModelInfo, ModelList, UnavailableModel
 from ._models_snapshot import ModelsSnapshotCache
+from .media import discover_workers
 from .state import app_state
 
 router = APIRouter()
@@ -415,18 +416,27 @@ def _unavailable_view(loadable, rejected) -> list[UnavailableModel]:
 def collect_model_list() -> ModelList:
     """Build the same payload returned by the authenticated models route."""
     loadable, rejected = _partition_models()
+    media, offline = discover_workers()
     return ModelList(
-        data=[_to_info(d) for d in loadable],
-        unavailable=_unavailable_view(loadable, rejected),
+        data=[_to_info(d) for d in loadable] + media,
+        unavailable=_unavailable_view(loadable, rejected) + offline,
     )
 
 
 def collect_model_catalog() -> ModelCatalog:
     """Build the same payload returned by the ``/v1/models.data`` route."""
     loadable, rejected = _partition_models()
+    media, offline = discover_workers()
     return ModelCatalog(
-        data=[_catalog_entry(d) for d in loadable],
-        unavailable=_unavailable_view(loadable, rejected),
+        data=[_catalog_entry(d) for d in loadable] + [_media_catalog_entry(m) for m in media],
+        unavailable=_unavailable_view(loadable, rejected) + offline,
+    )
+
+
+def _media_catalog_entry(model: ModelInfo) -> ModelCatalogEntry:
+    return ModelCatalogEntry(
+        id=model.id, backend=model.backend, format=model.format, endpoint=model.endpoint,
+        tasks=model.tasks, registry="media_worker",
     )
 
 
@@ -440,10 +450,14 @@ def build_model_views() -> tuple[ModelList, ModelCatalog]:
     views therefore always agree on availability.
     """
     loadable, rejected = _partition_models()
-    unavailable = _unavailable_view(loadable, rejected)
+    media, offline = discover_workers()
+    unavailable = _unavailable_view(loadable, rejected) + offline
     return (
-        ModelList(data=[_to_info(d) for d in loadable], unavailable=unavailable),
-        ModelCatalog(data=[_catalog_entry(d) for d in loadable], unavailable=unavailable),
+        ModelList(data=[_to_info(d) for d in loadable] + media, unavailable=unavailable),
+        ModelCatalog(
+            data=[_catalog_entry(d) for d in loadable] + [_media_catalog_entry(m) for m in media],
+            unavailable=unavailable,
+        ),
     )
 
 
@@ -513,5 +527,11 @@ async def get_model(model_id: str, _=Depends(require_identity)) -> ModelInfo:
     """
     desc = app_state.registry.resolve(model_id, _accept_descriptor)
     if desc is None:
+        if settings.media_image_worker_port or settings.media_video_worker_port:
+            snapshot = snapshot_cache.get()
+            available = snapshot.model_list.data if snapshot else (await asyncio.to_thread(discover_workers))[0]
+            for model in available:
+                if model.backend == "media_worker" and model.id == model_id:
+                    return model
         raise HTTPException(status_code=404, detail=f"model not found: {model_id!r}")
     return _to_info(desc)

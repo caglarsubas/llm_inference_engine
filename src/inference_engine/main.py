@@ -16,6 +16,7 @@ from .api import (
     embeddings,
     evals,
     health,
+    media,
     metrics,
     models,
     rerank,
@@ -642,6 +643,7 @@ app.add_middleware(ModelSubstitutionHeaders)
 app.include_router(health.router, tags=["health"])
 app.include_router(metrics.router, tags=["metrics"])
 app.include_router(models.router, tags=["models"])
+app.include_router(media.router, tags=["media"])
 app.include_router(chat.router, tags=["chat"])
 app.include_router(responses.router, tags=["responses"])
 app.include_router(completions.router, tags=["completions"])

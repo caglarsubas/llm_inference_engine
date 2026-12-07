@@ -711,6 +711,8 @@ class DetokenizeResponse(BaseModel):
 
 class ModelInfo(BaseModel):
     id: str
+    endpoint: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    tasks: list[str] | None = Field(default=None, exclude_if=lambda value: value is None)
     object: Literal["model"] = "model"
     created: int = 0
     owned_by: str = "local"
@@ -823,6 +825,7 @@ class ModelCatalogEntry(BaseModel):
     registry: str = ""
     namespace: str = ""
     endpoint: str | None = None
+    tasks: list[str] | None = Field(default=None, exclude_if=lambda value: value is None)
     model_path: str | None = None
     upstream_model_id: str | None = None
     request_key_source: str = "local-inference"

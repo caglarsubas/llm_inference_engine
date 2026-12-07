@@ -55,6 +55,8 @@ The red-flag fixture passed the automated color and motion gates with all three 
 
 ## Run the local workers
 
+To make the workers available through the gateway, configure `MEDIA_IMAGE_WORKER_PORT=8095`, `MEDIA_VIDEO_WORKER_PORT=8096`, and `MEDIA_WORKER_TOKEN_FILE` in its environment. The file holds one active worker bearer as plain text and should be readable only by the gateway operator. Restart the gateway after changing its environment. Clients use their regular gateway bearer on port 8080. Its authenticated `GET /v1/models` lists each reachable worker’s model, generation endpoint, and tasks. Requests go through the same generation paths documented below. The gateway enables media only on an authenticated unrestricted deployment.
+
 Use Apple Silicon, Python 3.12, FFmpeg with libx264, and separate Python environments for MFLUX and the video worker. For a fresh installation, run these commands from the repository root. Set `AUTH_KEYS_FILE` to an operator-provisioned media-worker key file using the gateway's JSON key format. Use one Uvicorn process per worker. Run the image and video server commands in separate shells with the common environment settings below. Both workers require bearer authentication and an unrestricted standalone deployment. They reject gateway configurations that require signed routing, workload certification, runtime control or guardrail enforcement. The examples use ports 8095 and 8096. The production gateway on 8080 has its own registry and policies. The qualification host uses the owner-only `~/.config/inference_engine/media-worker-keys.json` for these workers.
 
 ```sh
