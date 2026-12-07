@@ -118,6 +118,7 @@ def _to_chat_request(req: ResponsesRequest) -> ChatCompletionRequest:
     """
     fields: dict = {
         "model": req.model,
+        "task": req.task,
         "messages": _to_chat_messages(req),
         "stream": False,
         "user": req.user,

@@ -1,0 +1,67 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+  "voice": "Ryan",
+  "device": "mps",
+  "packages": {
+    "torch": "2.8.0",
+    "qwen-tts": "0.1.1"
+  },
+  "load_seconds": 3.523,
+  "cases": [
+    {
+      "prompt": "The blue train arrives at the station on Friday morning.",
+      "file": "qwen-1.wav",
+      "sha256": "469922b9fecdc3f948a75b8f8042cbe7f8bfb17ea448de34a87b39d4ec72911e",
+      "sample_rate_hz": 24000,
+      "seconds": 4.0,
+      "rms": 0.06228,
+      "generation_seconds": 17.808,
+      "real_time_factor": 4.452,
+      "signal_pass": true,
+      "asr_transcript": "The blue train arrives, the blue station on Friday morning.",
+      "word_errors": 2,
+      "reference_words": 10,
+      "wav_rate_hz": 24000,
+      "wav_channels": 1,
+      "wav_encoding": "PCM16",
+      "wav_frames": 96000
+    },
+    {
+      "prompt": "Send the revised report to the finance team after lunch.",
+      "file": "qwen-2.wav",
+      "sha256": "0cb2eaa8d72ee37ca05e2b87beeba98bb5c7988b53a49fac485e6c232ca2bc97",
+      "sample_rate_hz": 24000,
+      "seconds": 3.2,
+      "rms": 0.0444,
+      "generation_seconds": 8.864,
+      "real_time_factor": 2.77,
+      "signal_pass": true,
+      "asr_transcript": "Sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+      "word_errors": 10,
+      "reference_words": 10,
+      "wav_rate_hz": 24000,
+      "wav_channels": 1,
+      "wav_encoding": "PCM16",
+      "wav_frames": 76800
+    }
+  ],
+  "asr": {
+    "model": "Systran/faster-whisper-small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 5,
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.1",
+    "scipy": "1.18.1",
+    "word_errors": 12,
+    "reference_words": 20,
+    "wer": 0.6
+  },
+  "passed": false,
+  "decoding": "greedy",
+  "seed": 42,
+  "max_new_tokens": 192,
+  "dtype": "torch.bfloat16"
+}

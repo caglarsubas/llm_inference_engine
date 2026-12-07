@@ -35,7 +35,9 @@ class PortfolioVariant(BaseModel):
     repo_id: str
     revision: str = Field(pattern=r"^[a-f0-9]{40}$")
     license: str
-    format: Literal["gguf", "bitsandbytes", "mlx", "safetensors", "strata", "edge0", "onnx"]
+    format: Literal[
+        "gguf", "bitsandbytes", "mlx", "safetensors", "strata", "edge0", "onnx", "ctranslate2"
+    ]
     quantization: str
     runtime_note: str
     files: list[VariantFile] = Field(min_length=1)
@@ -79,6 +81,7 @@ class PortfolioEntry(BaseModel):
     integration: Literal["ollama", "chat-upstream", "worker-required", "standalone-asset"]
     local_worker: LocalWorker | None = None
     ollama_tag: str | None = None
+    route_aliases: list[str] | None = None
     artifact_files: list[str] | None = None
     sources: list[str] = Field(default_factory=list)
     downloads_30d: int | None = Field(default=None, ge=0)

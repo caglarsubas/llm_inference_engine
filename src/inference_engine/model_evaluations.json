@@ -327,6 +327,105 @@
         "accuracy": 1.0
       },
       "evidence": "docs/benchmarks/local-route-checks/results.json"
+    },
+    {
+      "route_id": "hf.co/CompendiumLabs/bge-small-en-v1.5-gguf:Q8_0",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "830b128269a5cb8f0cbbde1af74c2984d329b70e7d35aefd65b96b9aae903723"
+      },
+      "workload": "short_text_retrieval",
+      "checked_at": "2026-12-01T14:47:59.349638+00:00",
+      "status": "passed",
+      "metrics": {
+        "correct": 3,
+        "queries": 3,
+        "valid_vectors": 6,
+        "vectors": 6,
+        "dimension": 384,
+        "accuracy": 1.0
+      },
+      "evidence": "docs/benchmarks/portfolio-retrieval/gateway.json"
+    },
+    {
+      "route_id": "embeddinggemma:300m",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+      },
+      "workload": "short_text_retrieval",
+      "checked_at": "2026-12-01T14:48:00.104450+00:00",
+      "status": "passed",
+      "metrics": {
+        "correct": 3,
+        "queries": 3,
+        "valid_vectors": 6,
+        "vectors": 6,
+        "dimension": 768,
+        "accuracy": 1.0
+      },
+      "evidence": "docs/benchmarks/portfolio-retrieval/gateway.json"
+    },
+    {
+      "route_id": "qwen3-embedding:0.6b",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+      },
+      "workload": "short_text_retrieval",
+      "checked_at": "2026-12-01T14:48:01.096819+00:00",
+      "status": "passed",
+      "metrics": {
+        "correct": 3,
+        "queries": 3,
+        "valid_vectors": 6,
+        "vectors": 6,
+        "dimension": 1024,
+        "accuracy": 1.0
+      },
+      "evidence": "docs/benchmarks/portfolio-retrieval/gateway.json"
+    },
+    {
+      "route_id": "qwen3-vl-8b-instruct-hf:q4_k_m",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "96d680a1ec95f846fa8122987a9c158cc34c612d0d7081a0e2d86c144487adf4"
+      },
+      "workload": "document_extraction",
+      "checked_at": "2026-12-01T15:25:04.170998+00:00",
+      "status": "passed",
+      "metrics": {
+        "requests": 8,
+        "completed": 8,
+        "p95_ttft_s": 2.2123386249877512,
+        "p95_gateway_latency_s": 2.8852498340420425,
+        "schema_valid_pages": 8,
+        "exact_fields": 39,
+        "exact_pages": 7,
+        "reference_fields": 40
+      },
+      "evidence": "docs/benchmarks/multimodal-invoices/qwen3-vl-8b-instruct-hf-q4_k_m-extraction.json"
+    },
+    {
+      "route_id": "qwen3-vl:8b-instruct",
+      "backend": "ollama_http",
+      "artifact": {
+        "manifest_sha256": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb"
+      },
+      "workload": "document_extraction",
+      "checked_at": "2026-12-01T15:27:32.810808+00:00",
+      "status": "passed",
+      "metrics": {
+        "requests": 8,
+        "completed": 8,
+        "p95_ttft_s": 2.908354250015691,
+        "p95_gateway_latency_s": 3.510884042130783,
+        "schema_valid_pages": 8,
+        "exact_fields": 39,
+        "exact_pages": 7,
+        "reference_fields": 40
+      },
+      "evidence": "docs/benchmarks/multimodal-invoices/qwen3-vl-8b-instruct-extraction.json"
     }
   ]
 }

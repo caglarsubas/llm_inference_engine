@@ -1,0 +1,193 @@
+{
+  "finished_utc": "2026-12-01T14:48:01.104757+00:00",
+  "device": "gateway",
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "scikit-image": "0.25.2",
+    "numpy": "2.5.5"
+  },
+  "workload": "short_text_retrieval",
+  "results": [
+    {
+      "model": "hf.co/CompendiumLabs/bge-small-en-v1.5-gguf:Q8_0",
+      "rows": [
+        {
+          "query_index": 0,
+          "cosines": [
+            0.4532415,
+            0.4155329,
+            0.7814027
+          ],
+          "correct": true
+        },
+        {
+          "query_index": 1,
+          "cosines": [
+            0.7184879,
+            0.3449794,
+            0.4255278
+          ],
+          "correct": true
+        },
+        {
+          "query_index": 2,
+          "cosines": [
+            0.4570911,
+            0.597161,
+            0.4767585
+          ],
+          "correct": true
+        }
+      ],
+      "backend": "ollama_http",
+      "artifact_identity": {
+        "source": "ollama_tags",
+        "manifest_sha256": "830b128269a5cb8f0cbbde1af74c2984d329b70e7d35aefd65b96b9aae903723",
+        "quantization": "Q8_0"
+      },
+      "dimensions": [
+        384,
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "expected_dimension": 384,
+      "elapsed_seconds": 0.099,
+      "summary": {
+        "correct": 3,
+        "queries": 3,
+        "valid_vectors": 6,
+        "vectors": 6,
+        "dimension": 384,
+        "accuracy": 1.0
+      },
+      "ollama_weight_sha256": "ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514",
+      "status": "passed",
+      "digest": "sha256:830b128269a5cb8f0cbbde1af74c2984d329b70e7d35aefd65b96b9aae903723",
+      "completed_at": "2026-12-01T14:47:59.349638+00:00"
+    },
+    {
+      "model": "embeddinggemma:300m",
+      "rows": [
+        {
+          "query_index": 0,
+          "cosines": [
+            0.2004694,
+            0.1888218,
+            0.7252984
+          ],
+          "correct": true
+        },
+        {
+          "query_index": 1,
+          "cosines": [
+            0.6816564,
+            0.2371002,
+            0.3464456
+          ],
+          "correct": true
+        },
+        {
+          "query_index": 2,
+          "cosines": [
+            0.2535785,
+            0.5809716,
+            0.2090161
+          ],
+          "correct": true
+        }
+      ],
+      "backend": "ollama_http",
+      "artifact_identity": {
+        "source": "ollama_tags",
+        "manifest_sha256": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "quantization": "BF16"
+      },
+      "dimensions": [
+        768,
+        768,
+        768,
+        768,
+        768,
+        768
+      ],
+      "expected_dimension": 768,
+      "elapsed_seconds": 0.738,
+      "summary": {
+        "correct": 3,
+        "queries": 3,
+        "valid_vectors": 6,
+        "vectors": 6,
+        "dimension": 768,
+        "accuracy": 1.0
+      },
+      "ollama_weight_sha256": "0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515",
+      "status": "passed",
+      "digest": "sha256:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+      "completed_at": "2026-12-01T14:48:00.104450+00:00"
+    },
+    {
+      "model": "qwen3-embedding:0.6b",
+      "rows": [
+        {
+          "query_index": 0,
+          "cosines": [
+            0.4148757,
+            0.2696478,
+            0.8360859
+          ],
+          "correct": true
+        },
+        {
+          "query_index": 1,
+          "cosines": [
+            0.7298486,
+            0.2444929,
+            0.372916
+          ],
+          "correct": true
+        },
+        {
+          "query_index": 2,
+          "cosines": [
+            0.4419784,
+            0.6000476,
+            0.4200131
+          ],
+          "correct": true
+        }
+      ],
+      "backend": "ollama_http",
+      "artifact_identity": {
+        "source": "ollama_tags",
+        "manifest_sha256": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+        "quantization": "Q8_0"
+      },
+      "dimensions": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "expected_dimension": 1024,
+      "elapsed_seconds": 0.979,
+      "summary": {
+        "correct": 3,
+        "queries": 3,
+        "valid_vectors": 6,
+        "vectors": 6,
+        "dimension": 1024,
+        "accuracy": 1.0
+      },
+      "ollama_weight_sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "status": "passed",
+      "digest": "sha256:ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+      "completed_at": "2026-12-01T14:48:01.096819+00:00"
+    }
+  ]
+}

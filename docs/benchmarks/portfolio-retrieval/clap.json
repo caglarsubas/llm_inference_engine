@@ -1,0 +1,82 @@
+{
+  "finished_utc": "2026-12-01T14:55:34.255924+00:00",
+  "device": "cpu",
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "scikit-image": "0.25.2",
+    "numpy": "2.5.5"
+  },
+  "model": "laion/clap-htsat-fused",
+  "revision": "365dea6ef167def6676140ed93bbc43f84dabb28",
+  "queries": [
+    "a dog barking",
+    "a helicopter flying",
+    "a person sneezing",
+    "waves breaking on the shore",
+    "a rooster crowing"
+  ],
+  "documents": [
+    "1-100032-A-0.wav",
+    "1-172649-A-40.wav",
+    "1-26143-A-21.wav",
+    "1-28135-A-11.wav",
+    "1-26806-A-1.wav"
+  ],
+  "elapsed_s": 0.1985,
+  "document_vectors_float32_bytes": 10240,
+  "positive_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "positive_ranks": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "scores": [
+    [
+      5.037207,
+      0.135167,
+      1.842484,
+      -0.867525,
+      1.343133
+    ],
+    [
+      0.163851,
+      3.703642,
+      -1.601752,
+      0.083248,
+      -0.088118
+    ],
+    [
+      2.332604,
+      -0.99508,
+      6.354685,
+      -1.199932,
+      -1.436399
+    ],
+    [
+      -1.356264,
+      1.099788,
+      1.633846,
+      6.30105,
+      -1.443351
+    ],
+    [
+      0.626202,
+      0.288099,
+      -1.109025,
+      0.219727,
+      5.363832
+    ]
+  ],
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "ndcg_at_3": 1.0
+}

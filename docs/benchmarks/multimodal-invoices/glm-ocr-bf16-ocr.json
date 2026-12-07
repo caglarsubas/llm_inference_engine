@@ -1,0 +1,238 @@
+{
+  "workload": "document_ocr",
+  "results": [
+    {
+      "started_at": "2026-12-01T15:06:43.826777+00:00",
+      "gateway_revision": "3c24ecf99b829ee7738fbfd06f00e701dfd18dbb",
+      "model": "glm-ocr:bf16",
+      "task": "ocr",
+      "fixture_sha256": "3b0ec1baadaf915d4f7eefd75ce5687a49b967ac7f6d1f1f639cd691e1096f83",
+      "ollama_version": "0.32.14",
+      "backend": "ollama_http",
+      "digest": "sha256:89d735dd9c07791953756edd275e5501464df61288b1cd5486c5c50c8c058b32",
+      "quantization": "F16",
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools"
+      ],
+      "model_substitution": "off",
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 21,
+      "rows": [
+        {
+          "completed": true,
+          "content": "INVOICE\n\nCedar Loom Studio\n\nInvoice no. CL-1842\nIssued 2026-04-17\n\nItem Amount (USD)\nLinen samples 120.00\nDelivery 12.50\n\nAmount due USD 132.50\n\nAccounts receivable copy",
+          "ttft_s": 1.776897249976173,
+          "finish_reason": "stop",
+          "gateway_latency_s": 2.0311456660274416,
+          "case": "page-01",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 0,
+          "reference_chars": 164,
+          "word_edits": 0,
+          "reference_words": 24
+        },
+        {
+          "completed": true,
+          "content": "<table border=\"1\"><tr><td>Item</td><td>Amount(USD)</td></tr><tr><td>Linen samples</td><td>120.00</td></tr><tr><td>Delivery</td><td>12.50</td></tr><tr><td>Amount due</td><td>USD132.50</td></tr></table>",
+          "ttft_s": 0.25202491600066423,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.5217341249808669,
+          "case": "page-01",
+          "kind": "table",
+          "prompt": "Table Recognition:",
+          "context_length": 32768,
+          "parsed_cells": [
+            [
+              "Item",
+              "Amount(USD)"
+            ],
+            [
+              "Linen samples",
+              "120.00"
+            ],
+            [
+              "Delivery",
+              "12.50"
+            ],
+            [
+              "Amount due",
+              "USD132.50"
+            ]
+          ],
+          "exact_table": false,
+          "expected_cells": 8,
+          "predicted_cells": 8,
+          "exact_cells": 6
+        },
+        {
+          "completed": true,
+          "content": "Marble Finch Supply\nINVOICE\n\nINVOICE NUMBER\nMF-9037\n\nPURCHASE ORDER\nPO-7710\n\nInvoice date\n8 May 2026\n\nPayment due\n7 June 2026\n\nSubtotal\nEUR 940.00\n\nTax\nEUR 47.00\n\nGrand total due\nEUR 987.00\n\nAccounts receivable copy",
+          "ttft_s": 0.43785975011996925,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.7953180000185966,
+          "case": "page-02",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 37,
+          "reference_chars": 207,
+          "word_edits": 6,
+          "reference_words": 34
+        },
+        {
+          "completed": true,
+          "content": "NORTH QUAY PRINT\n\nINVOICE / COUNTER COPY\n\nBill no. NQ-2026-88\nIssued 2026-03-06\nCurrency GBP\n\nPrint service 84.75\nDeposit received 20.00\n\nBALANCE DUE 64.75\n\nCustomer copy",
+          "ttft_s": 0.3295700419694185,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.5848327078856528,
+          "case": "page-03",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 0,
+          "reference_chars": 165,
+          "word_edits": 0,
+          "reference_words": 25
+        },
+        {
+          "completed": true,
+          "content": "Invoice\n\nISSUED BY\nAmber Kite Works\n\nBILL TO\nLime Yard Lab\n\nInvoice number\nAK-0074\n\nIssue date\n19 June 2026\n\nInvoice currency\nCAD\n\nBalance payable\n1,248.09\n\nAccounts receivable copy",
+          "ttft_s": 0.45609541703015566,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.6705444168765098,
+          "case": "page-04",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 16,
+          "reference_chars": 174,
+          "word_edits": 4,
+          "reference_words": 28
+        },
+        {
+          "completed": true,
+          "content": "TAX INVOICE\nSpruce Canal Goods\n\nInvoice ID SC-6201\nInvoice date 2026-08-11\n\nCurrency AUD\nGross total 384.00\nAmount received 384.00\n\nAmount due 0.00\n\nSettlement record",
+          "ttft_s": 0.46062416583299637,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.6960112079977989,
+          "case": "page-05",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 0,
+          "reference_chars": 162,
+          "word_edits": 0,
+          "reference_words": 24
+        },
+        {
+          "completed": true,
+          "content": "PATTERN HOUSE\n\nInvoice\n\nAccount reference AC-8850\nInvoice number PH-2049\nPayment deadline 2026-11-09\n\nNet charge NZD 61.30\nAmount payable NZD 61.30\n\nAccounts receivable copy",
+          "ttft_s": 0.45395279210060835,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.6786442920565605,
+          "case": "page-06",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 0,
+          "reference_chars": 169,
+          "word_edits": 0,
+          "reference_words": 23
+        },
+        {
+          "completed": true,
+          "content": "Sales invoice\n\nWillow Tram Services\n\nReference WT-1095\nIssued July 3, 2026\n\nRepair service 878.50\nTax 8.79\nTotal due 887.29\n\nInternal copy / retain for payment",
+          "ttft_s": 0.4370682081207633,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.6248351661488414,
+          "case": "page-07",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 0,
+          "reference_chars": 155,
+          "word_edits": 0,
+          "reference_words": 25
+        },
+        {
+          "completed": true,
+          "content": "INVOICE\nElm Arc Materials\n\nInvoice: EA-0008\nIssued: 2026-09-14\n\nDescription CHF\nBatch 612 Sheet stock 1'560.00\nVolume discount -156.00\nHandling 21.40\n\nTotal payable 1'425.40\n\nAccounts receivable copy",
+          "ttft_s": 0.45042820810340345,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.7632425830233842,
+          "case": "page-08",
+          "kind": "text",
+          "prompt": "Text Recognition:",
+          "context_length": 32768,
+          "character_edits": 0,
+          "reference_chars": 195,
+          "word_edits": 0,
+          "reference_words": 26
+        },
+        {
+          "completed": true,
+          "content": "<table border=\"1\"><tr><td>Description</td><td>CHF</td></tr><tr><td>Batch 612 Sheet stock</td><td>1&#x27;560.00</td></tr><tr><td>Volume discount</td><td>-156.00</td></tr><tr><td>Handling</td><td>21.40</td></tr><tr><td>Total payable</td><td>1&#x27;425.40</td></tr></table>",
+          "ttft_s": 0.20595395797863603,
+          "finish_reason": "stop",
+          "gateway_latency_s": 0.6524057500064373,
+          "case": "page-08",
+          "kind": "table",
+          "prompt": "Table Recognition:",
+          "context_length": 32768,
+          "parsed_cells": [
+            [
+              "Description",
+              "CHF"
+            ],
+            [
+              "Batch 612 Sheet stock",
+              "1'560.00"
+            ],
+            [
+              "Volume discount",
+              "-156.00"
+            ],
+            [
+              "Handling",
+              "21.40"
+            ],
+            [
+              "Total payable",
+              "1'425.40"
+            ]
+          ],
+          "exact_table": true,
+          "expected_cells": 10,
+          "predicted_cells": 10,
+          "exact_cells": 10
+        }
+      ],
+      "ocr_references_sha256": "ac90d1c982c3856cda30502ed84aa1b2b1456d950ace1374e876035e3644d89a",
+      "max_tokens": 1024,
+      "completed_at": "2026-12-01T15:06:51.981969+00:00",
+      "summary": {
+        "requests": 10,
+        "completed": 10,
+        "p95_ttft_s": 1.776897249976173,
+        "p95_gateway_latency_s": 2.0311456660274416,
+        "character_edits": 53,
+        "reference_chars": 1391,
+        "word_edits": 10,
+        "reference_words": 209,
+        "exact_cells": 16,
+        "predicted_cells": 18,
+        "expected_cells": 18,
+        "character_error_rate": 0.038102084831056794,
+        "word_error_rate": 0.04784688995215311,
+        "exact_tables": 1,
+        "tables": 2
+      },
+      "status": "measured"
+    }
+  ]
+}

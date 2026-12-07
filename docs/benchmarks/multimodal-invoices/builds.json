@@ -1,0 +1,57 @@
+{
+  "registry": [
+    {
+      "tag": "glm-ocr:bf16",
+      "registry_manifest": "https://registry.ollama.ai/v2/library/glm-ocr/manifests/bf16",
+      "manifest_sha256": "89d735dd9c07791953756edd275e5501464df61288b1cd5486c5c50c8c058b32",
+      "layers": [
+        {
+          "role": "model",
+          "size_bytes": 1786007360,
+          "sha256": "33a72e292f125d9fb0e5b6aeb049fb35f6529d250059385ecf50d843e0e08809"
+        },
+        {
+          "role": "projector",
+          "size_bytes": 869018176,
+          "sha256": "713115ee2f749a4c03627c29ccf71900ed63f219b0c79b562eac15d6d08bcb7b"
+        }
+      ]
+    },
+    {
+      "tag": "qwen3-vl:8b-instruct",
+      "registry_manifest": "https://registry.ollama.ai/v2/library/qwen3-vl/manifests/8b-instruct",
+      "manifest_sha256": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+      "layers": [
+        {
+          "role": "model",
+          "size_bytes": 5028391520,
+          "sha256": "a0c1f7c1356ebc4135b6d12f726c18487669f1a7099156323d0f7b4ca91aca99"
+        },
+        {
+          "role": "projector",
+          "size_bytes": 1162568672,
+          "sha256": "85aa79666ee786bcc4fe69ac343db5ad468b71ad6272c12bfd8dfb29a8bdf18a"
+        }
+      ]
+    }
+  ],
+  "publisher_gguf": {
+    "repository": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+    "revision": "f982a07559d4a2f6c8744d840bf6fccab30eea96",
+    "source": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/tree/f982a07559d4a2f6c8744d840bf6fccab30eea96",
+    "files": [
+      {
+        "file": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+        "bytes": 5027784800,
+        "sha256": "67d1659bfe71b89d50b45a4ad1a9e5b997e5bb16ce5da66a6a6167abd569e9e2"
+      },
+      {
+        "file": "mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf",
+        "bytes": 752289728,
+        "sha256": "c6ba85508d82f42590e6eb77d5340369ab6fecf107a7561d809523d8aa5f3bfd"
+      }
+    ],
+    "measured_route": "qwen3-vl-8b-instruct-hf:q4_k_m",
+    "ollama_manifest_sha256": "96d680a1ec95f846fa8122987a9c158cc34c612d0d7081a0e2d86c144487adf4"
+  }
+}

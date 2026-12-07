@@ -1,0 +1,64 @@
+{
+  "model": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "voice": "af_heart",
+  "device": "cpu",
+  "packages": {
+    "torch": "2.8.0",
+    "kokoro": "0.9.4",
+    "misaki": "0.9.4"
+  },
+  "load_seconds": 2.437,
+  "cases": [
+    {
+      "prompt": "The blue train arrives at the station on Friday morning.",
+      "file": "kokoro-1.wav",
+      "sha256": "ca1cdded219286b10a010a02365dbe76b3a422556d28752c074649608ad7d316",
+      "sample_rate_hz": 24000,
+      "seconds": 3.8,
+      "rms": 0.04528,
+      "generation_seconds": 0.315,
+      "real_time_factor": 0.083,
+      "signal_pass": true,
+      "asr_transcript": "The blue train arrives at the station on Friday morning.",
+      "word_errors": 0,
+      "reference_words": 10,
+      "wav_rate_hz": 24000,
+      "wav_channels": 1,
+      "wav_encoding": "PCM16",
+      "wav_frames": 91200
+    },
+    {
+      "prompt": "Send the revised report to the finance team after lunch.",
+      "file": "kokoro-2.wav",
+      "sha256": "2518187d09763d3987f3f286d9e9dca4dc777e1b7731c553127195ba446db188",
+      "sample_rate_hz": 24000,
+      "seconds": 3.75,
+      "rms": 0.04817,
+      "generation_seconds": 0.295,
+      "real_time_factor": 0.079,
+      "signal_pass": true,
+      "asr_transcript": "Send the revised report to the finance team after lunch.",
+      "word_errors": 0,
+      "reference_words": 10,
+      "wav_rate_hz": 24000,
+      "wav_channels": 1,
+      "wav_encoding": "PCM16",
+      "wav_frames": 90000
+    }
+  ],
+  "asr": {
+    "model": "Systran/faster-whisper-small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 5,
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.1",
+    "scipy": "1.18.1",
+    "word_errors": 0,
+    "reference_words": 20,
+    "wer": 0.0
+  },
+  "passed": true
+}

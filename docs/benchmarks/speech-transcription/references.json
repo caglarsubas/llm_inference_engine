@@ -1,0 +1,266 @@
+{
+  "short-en": {
+    "file": "short-en.flac",
+    "sha256": "87d2abac5f2c21f145de082ba73c892758cc1b6854972b6efd68a93a5b4626bc",
+    "language": "en",
+    "duration_s": 3.5,
+    "phrases": [
+      {
+        "start": 0.5,
+        "end": 3.0,
+        "text": "The orange notebook is on the kitchen table.",
+        "voice": "Samantha (English (US))"
+      }
+    ]
+  },
+  "short-tr": {
+    "file": "short-tr.flac",
+    "sha256": "a758c953494a290fc766e1f3a0ddf5fab87e3f6bf4282464a8cf4b31a5266455",
+    "language": "tr",
+    "duration_s": 6.93,
+    "phrases": [
+      {
+        "start": 0.5,
+        "end": 6.43,
+        "text": "Mavi defter mutfak masasının üzerinde. Toplantı yarın sabah başlayacak.",
+        "voice": "Yelda (Turkish (Türkiye))"
+      }
+    ]
+  },
+  "long-en": {
+    "file": "long-en.flac",
+    "sha256": "b6d29222af88868da5425796766881a10d67aff03354070c7a8b170b93b7c5c0",
+    "language": "en",
+    "duration_s": 143.87,
+    "phrases": [
+      {
+        "start": 0.5,
+        "end": 3.71,
+        "text": "Please check the meeting room before the first guest arrives.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 4.21,
+        "end": 7.43,
+        "text": "The blue folder contains a copy of the revised schedule.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 7.93,
+        "end": 11.42,
+        "text": "After lunch the team will review the new search results together.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 11.92,
+        "end": 15.84,
+        "text": "We should record the delivery time and the number of items in each box.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 16.34,
+        "end": 19.79,
+        "text": "Can you send the final draft to the editor on Friday morning?",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 20.29,
+        "end": 23.93,
+        "text": "The office will close early today because of the weather forecast.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 24.43,
+        "end": 28.02,
+        "text": "Next week we plan to compare three different storage options.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 28.52,
+        "end": 31.6,
+        "text": "Leave the microphone on the desk beside the silver lamp.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 32.1,
+        "end": 35.53,
+        "text": "Please bring the printed instructions and a clean sheet of paper.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 36.03,
+        "end": 39.78,
+        "text": "The next train leaves the station shortly after nine in the evening.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 40.28,
+        "end": 44.11,
+        "text": "We will test the recording again after everyone takes a short break.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 44.61,
+        "end": 47.81,
+        "text": "Remember to turn off the lights before you leave the building.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 48.31,
+        "end": 51.44,
+        "text": "Thanks for helping us check the final page of the report.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 51.94,
+        "end": 54.85,
+        "text": "Tomorrow we can begin the next part of the project.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 55.35,
+        "end": 58.44,
+        "text": "First we need to check the list of supplies in the cabinet.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 58.94,
+        "end": 61.92,
+        "text": "The small labels should fit on the top of each container.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 62.42,
+        "end": 65.51,
+        "text": "We can take a short walk through the garden after the meeting.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 66.01,
+        "end": 69.26,
+        "text": "Ask the driver to wait near the north entrance to the building.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 69.76,
+        "end": 72.86,
+        "text": "The new batteries will arrive at the office in the afternoon.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 73.36,
+        "end": 76.61,
+        "text": "Would you write down the total on the last page of the notebook?",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 77.11,
+        "end": 80.25,
+        "text": "There are several chairs beside the window in the waiting room.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 80.75,
+        "end": 83.69,
+        "text": "I found the missing package under the table in the hall.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 84.19,
+        "end": 87.52,
+        "text": "Before we leave please save a copy of the updated file.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 88.02,
+        "end": 91.44,
+        "text": "At the end of the session the group will answer a few questions.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 91.94,
+        "end": 95.16,
+        "text": "The printed map shows two paths that lead down to the river.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 95.66,
+        "end": 98.96,
+        "text": "Let the water cool for a few minutes before filling the bottle.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 99.46,
+        "end": 102.46,
+        "text": "No one should enter the workshop while the floor is wet.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 102.96,
+        "end": 106.61,
+        "text": "The library has a quiet space where we can finish this work.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 107.11,
+        "end": 110.07,
+        "text": "We can review the summary when the new version is ready.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 110.57,
+        "end": 113.72,
+        "text": "Please call the front desk when the visitors are ready to leave.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 114.22,
+        "end": 117.21,
+        "text": "They asked us to leave the boxes beside the back door.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 117.71,
+        "end": 120.99,
+        "text": "If the green light starts to flash turn the switch to the left.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 121.49,
+        "end": 125.0,
+        "text": "Check the street name before you write the address on the envelope.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 125.5,
+        "end": 129.29,
+        "text": "The other group has already completed the first part of the assignment.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 129.79,
+        "end": 132.8,
+        "text": "The next item on the list is a small digital camera.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 133.3,
+        "end": 136.96,
+        "text": "Closing the window helped us hear the conversation more clearly.",
+        "voice": "Daniel (English (UK))"
+      },
+      {
+        "start": 137.46,
+        "end": 140.35,
+        "text": "Put the return tickets in the front pocket of the bag.",
+        "voice": "Samantha (English (US))"
+      },
+      {
+        "start": 140.85,
+        "end": 143.37,
+        "text": "That is everything we need for the morning session.",
+        "voice": "Daniel (English (UK))"
+      }
+    ]
+  }
+}
