@@ -140,6 +140,7 @@ def _params_from_request(req: ChatCompletionRequest) -> GenerationParams:
         logit_bias=req.logit_bias,
         logprobs=req.logprobs,
         top_logprobs=req.top_logprobs,
+        think=req.think,
     )
 
 

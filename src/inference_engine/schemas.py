@@ -305,6 +305,15 @@ class ChatCompletionRequest(BaseModel):
             "that expose model-specific template controls."
         ),
     )
+    think: bool | None = Field(
+        default=None,
+        description=(
+            "Whether a reasoning model may think before it answers (Ollama's native "
+            "`think`). Omitted keeps the model's own default; false asks for the answer "
+            "directly, so thinking cannot spend max_tokens before a fixed-shape answer. "
+            "Only ollama_http routes send it today; other adapters ignore it."
+        ),
+    )
     auto_eval: AutoEvalSpec | None = Field(
         default=None,
         description="Opt-in auto-judge. See AutoEvalSpec.",
