@@ -1,0 +1,224 @@
+{
+  "workload": "document_extraction",
+  "fixture_sha256": "3b0ec1baadaf915d4f7eefd75ce5687a49b967ac7f6d1f1f639cd691e1096f83",
+  "started_at": "2026-12-01T10:44:51.845569+00:00",
+  "gateway_revision": "9a3238f0252f05038324a7b06e9ba8564f8cd872",
+  "ollama_version": "0.32.14",
+  "seed": 21,
+  "temperature": 0,
+  "top_p": 1,
+  "max_tokens": 192,
+  "prompt": "Extract the five requested fields from the attached invoice. Use the invoice number for invoice_id, and copy the issuer's name exactly as printed, including case. Convert the issue date to YYYY-MM-DD. For currency use the printed three-letter currency code. For amount_due use the unpaid balance, as a string with a decimal point and two digits, no symbols or thousands separators. Use null for an absent field. Do not infer the invoice date from the payment deadline. Return only JSON.",
+  "response_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "invoice_id",
+      "issuer",
+      "issue_date",
+      "currency",
+      "amount_due"
+    ],
+    "properties": {
+      "invoice_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "issuer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "issue_date": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "amount_due": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "memory_interval_s": 0.25,
+  "models": [
+    {
+      "model": "gemma3:4b",
+      "backend": "ollama_http",
+      "digest": "sha256:68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "quantization": "Q4_K_M",
+      "started_at": "2026-12-01T10:44:51.846593+00:00",
+      "completed_at": "2026-12-01T10:45:06.983173+00:00",
+      "status": "failed",
+      "summary": {
+        "cases": 8,
+        "valid_json": 8,
+        "schema_valid": 8,
+        "exact_pages": 5,
+        "exact_fields": 37,
+        "total_fields": 40,
+        "memory_samples": 59,
+        "memory_sampling_errors": 0,
+        "footprint_samples": 59,
+        "peak_footprint_bytes": 4294253072,
+        "peak_ollama_bytes": 3839497337,
+        "max_memory_interval_s": 0.2744919159449637,
+        "median_gateway_latency_s": 1.6824865831295028,
+        "p95_gateway_latency_s": 3.0559890000149608,
+        "median_ttft_s": 1.192483896156773,
+        "p95_ttft_s": 2.5462864579167217
+      },
+      "rows": [
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"CL-1842\",\n  \"issuer\": \"Cedar Loom Studio\",\n  \"issue_date\": \"2026-04-17\",\n  \"currency\": \"USD\",\n  \"amount_due\": \"132.50\"\n}",
+          "ttft_s": 2.5462864579167217,
+          "finish_reason": "stop",
+          "gateway_latency_s": 3.0559890000149608,
+          "case": "page-01",
+          "cold_start": true,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5,
+          "peak_footprint_bytes": 3377059624,
+          "peak_ollama_bytes": 3839497337
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"MF-9037\",\n  \"issuer\": \"Marble Finch Supply\",\n  \"issue_date\": \"2026-05-08\",\n  \"currency\": \"EUR\",\n  \"amount_due\": \"987.00\"\n}",
+          "ttft_s": 1.2210685841273516,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.7016555001027882,
+          "case": "page-02",
+          "cold_start": false,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5,
+          "peak_footprint_bytes": 3561314256,
+          "peak_ollama_bytes": 3839497337
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"NQ-2026-88\",\n  \"issuer\": \"NORTH QUAY PRINT\",\n  \"issue_date\": \"2026-03-06\",\n  \"currency\": \"GBP\",\n  \"amount_due\": \"64.75\"\n}",
+          "ttft_s": 1.136024917010218,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.6463452922180295,
+          "case": "page-03",
+          "cold_start": false,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5,
+          "peak_footprint_bytes": 3693008920,
+          "peak_ollama_bytes": 3839497337
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"AK-0074\",\n  \"issuer\": \"Amber Kite Works\",\n  \"issue_date\": \"2026-06-19\",\n  \"currency\": \"CAD\",\n  \"amount_due\": \"1248.09\"\n}",
+          "ttft_s": 1.1622497919015586,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.6364946248941123,
+          "case": "page-04",
+          "cold_start": false,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5,
+          "peak_footprint_bytes": 3814185104,
+          "peak_ollama_bytes": 3839497337
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"SC-6201\",\n  \"issuer\": \"Spruce Canal Goods\",\n  \"issue_date\": \"2026-08-11\",\n  \"currency\": \"AUD\",\n  \"amount_due\": \"384.00\"\n}",
+          "ttft_s": 1.1270719999447465,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.597818125039339,
+          "case": "page-05",
+          "cold_start": false,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": false,
+          "exact_fields": 4,
+          "peak_footprint_bytes": 3932625136,
+          "peak_ollama_bytes": 3839497337
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"PH-2049\",\n  \"issuer\": \"PATTERN HOUSE\",\n  \"issue_date\": \"2026-11-09\",\n  \"currency\": \"NZD\",\n  \"amount_due\": \"61.30\"\n}",
+          "ttft_s": 1.1638992081861943,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.6633176661562175,
+          "case": "page-06",
+          "cold_start": false,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": false,
+          "exact_fields": 4,
+          "peak_footprint_bytes": 4055882016,
+          "peak_ollama_bytes": 3839497337
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"WT-1095\",\n  \"issuer\": \"Willow Tram Services\",\n  \"issue_date\": \"2026-07-03\",\n  \"currency\": \"USD\",\n  \"amount_due\": \"887.29\"\n}",
+          "ttft_s": 1.25669033289887,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.868061708053574,
+          "case": "page-07",
+          "cold_start": false,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": false,
+          "exact_fields": 4,
+          "peak_footprint_bytes": 4179614080,
+          "peak_ollama_bytes": 3839497337
+        },
+        {
+          "completed": true,
+          "content": "{\n  \"invoice_id\": \"EA-0008\",\n  \"issuer\": \"Elm Arc Materials\",\n  \"issue_date\": \"2026-09-14\",\n  \"currency\": \"CHF\",\n  \"amount_due\": \"1425.40\"\n}",
+          "ttft_s": 1.3169936661142856,
+          "finish_reason": "stop",
+          "gateway_latency_s": 1.876377500128001,
+          "case": "page-08",
+          "cold_start": false,
+          "context_length": 32768,
+          "ollama_bytes_after": 3839497337,
+          "valid_json": true,
+          "schema_valid": true,
+          "exact_page": true,
+          "exact_fields": 5,
+          "peak_footprint_bytes": 4294253072,
+          "peak_ollama_bytes": 3839497337
+        }
+      ]
+    }
+  ],
+  "completed_at": "2026-12-01T10:45:07.059774+00:00"
+}

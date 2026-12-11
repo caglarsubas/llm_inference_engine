@@ -73,6 +73,8 @@ class StreamChunk:
     # OpenAI-shaped per-token logprob entries for this chunk, when the caller
     # requested them and the backend can produce them.
     logprobs: list[dict] | None = None
+    # A distinct upstream reasoning channel; None when the backend only emits text.
+    reasoning_content: str | None = None
 
 
 @dataclass

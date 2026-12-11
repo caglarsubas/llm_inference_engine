@@ -277,6 +277,7 @@ def main():
     parser.add_argument("--ollama-pid", type=int, required=True)
     parser.add_argument("--gateway-revision", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--model", choices=MODELS, help="Run one model (default: both in order)")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new output path to preserve existing evidence")
@@ -329,7 +330,8 @@ def main():
             "memory_interval_s": INTERVAL_S,
             "models": [],
         }
-        for model in MODELS:
+        models = (args.model,) if args.model else MODELS
+        for model in models:
             if (
                 routes[model]["backend"] != "ollama_http"
                 or routes[model]["endpoint"].rstrip("/") != str(daemon.base_url).rstrip("/")

@@ -392,6 +392,17 @@ def test_stream_holdback_prevents_tag_leak_across_chunks() -> None:
     assert "cogito ergo sum" in agg["reasoning"]
 
 
+def test_stream_native_reasoning_with_inline_think_and_tool_markup() -> None:
+    norm = StreamNormalizer(expects_reasoning_prelude=True, tools_requested=True)
+    events = norm.feed("<think>inline ", reasoning_content="native ")
+    events += norm.feed("", reasoning_content="continued ")
+    events += norm.feed("draft</think><tool_call><function=search></function></tool_call>")
+    events += norm.flush()
+    assert not any(d.content for d in events)
+    assert "".join(d.reasoning_content or "" for d in events) == "native continued inline draft"
+    assert [d.tool_call["function"]["name"] for d in events if d.tool_call] == ["search"]
+
+
 def test_stream_tool_call_close_tag_split_across_chunks() -> None:
     """`</tool_call>` straddling a chunk boundary must still parse cleanly."""
     n = StreamNormalizer(tools_requested=True, expects_reasoning_prelude=True)

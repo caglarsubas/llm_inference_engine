@@ -518,6 +518,21 @@ def _timeout_span_attrs(exc: GenerationTimeoutError) -> dict:
     return attrs
 
 
+def _expects_reasoning_prelude(
+    adapter: InferenceAdapter, model_name: str, params: GenerationParams
+) -> bool:
+    """Whether unlabelled text can start in a template-opened reasoning block."""
+    if adapter.backend_name == "ollama_http":
+        descriptor = adapter.loaded_model
+        if params.think is False or (descriptor and descriptor.params.get("native_thinking")):
+            # The native parser can omit an empty thinking field on a direct answer.
+            return False
+    caps = infer_model_capabilities(
+        model_name, backend=adapter.backend_name, fmt=getattr(adapter, "format", "")
+    )
+    return bool(caps["reasoning"])
+
+
 def _normalize_blocking_result(
     result,
     params: GenerationParams,
@@ -543,7 +558,7 @@ def _normalize_blocking_result(
         existing_tool_calls=result.tool_calls,
         finish_reason=result.finish_reason,
         tools_requested=bool(params.tools),
-        expects_reasoning_prelude=expects_reasoning_prelude,
+        expects_reasoning_prelude=expects_reasoning_prelude and result.reasoning_content is None,
     )
     content = normalized.content or ""
     if params.json_mode and content:
@@ -560,7 +575,9 @@ def _normalize_blocking_result(
         text=content,
         finish_reason=normalized.finish_reason,
         tool_calls=normalized.tool_calls,
-        reasoning_content=normalized.reasoning_content or result.reasoning_content,
+        reasoning_content="\n\n".join(
+            part for part in (result.reasoning_content, normalized.reasoning_content) if part
+        ) or None,
     )
 
 
@@ -642,16 +659,6 @@ async def _generate_blocking_once(
         estimated_tokens=_estimated_chat_tokens(messages, params),
     )
     cache_size_before = getattr(adapter, "prefix_cache_size_bytes", 0)
-    # Capability hints feed the normalizer's ``expects_reasoning_prelude``
-    # knob — reasoning-family models (Nemotron, DeepSeek-R1, QwQ, …) have a
-    # chat template that silently opens ``<think>`` at the prompt, so the
-    # tag never reaches us in ``result.text``. Without this signal the
-    # blocking path leaks the entire chain-of-thought into ``content`` when
-    # the model exhausts ``max_tokens`` before closing the block. Streaming
-    # path computes the same caps below; keep them in lockstep.
-    caps = infer_model_capabilities(
-        model_name, backend=adapter.backend_name, fmt=getattr(adapter, "format", "")
-    )
     started = time.perf_counter()
     try:
         with span(
@@ -698,7 +705,8 @@ async def _generate_blocking_once(
             # OpenAI fields. Backends that already returned ``tool_calls`` keep
             # their ids — _normalize_blocking_result short-circuits on those.
             result = _normalize_blocking_result(
-                result, params, expects_reasoning_prelude=bool(caps.get("reasoning"))
+                result, params,
+                expects_reasoning_prelude=_expects_reasoning_prelude(adapter, model_name, params),
             )
             # Audit outbound tool calls AFTER generation — what the model
             # decided to invoke this turn.
@@ -1179,12 +1187,9 @@ async def _stream_response(
         # deltas before they reach the client. Backends that emit structured
         # ``tool_call_deltas`` (vLLM tool parser, llama.cpp grammar) bypass this:
         # their tool_calls flow through untouched on the dedicated channel.
-        caps = infer_model_capabilities(
-            model_name, backend=adapter.backend_name, fmt=getattr(adapter, "format", "")
-        )
         normalizer = StreamNormalizer(
             tools_requested=bool(params.tools),
-            expects_reasoning_prelude=bool(caps.get("reasoning")),
+            expects_reasoning_prelude=_expects_reasoning_prelude(adapter, model_name, params),
         )
         next_tool_index = 0
 
@@ -1301,7 +1306,9 @@ async def _stream_response(
                 nonlocal finish_reason, next_tool_index, role_emitted
                 nonlocal usage_prompt_tokens, usage_completion_tokens, first_token_at
 
-                if first_token_at is None and (piece.text or piece.tool_call_deltas):
+                if first_token_at is None and (
+                    piece.text or piece.reasoning_content or piece.tool_call_deltas
+                ):
                     first_token_at = time.perf_counter()
 
                 # Token counts ride on their own terminal piece and must be
@@ -1321,8 +1328,8 @@ async def _stream_response(
                     if resolved is not None:
                         events.append(_chunk(ChatCompletionDelta(), logprobs=resolved))
 
-                if piece.text:
-                    events.extend(_ingest(normalizer.feed(piece.text)))
+                deltas = normalizer.feed(piece.text, reasoning_content=piece.reasoning_content)
+                events.extend(_ingest(deltas))
                 if piece.tool_call_deltas:
                     # Backend already produced structured deltas — flush any
                     # text the normalizer was holding back (it cannot interleave

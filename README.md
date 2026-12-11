@@ -1821,11 +1821,13 @@ threshold. Both filled in a currency on a page that omitted it.
 [Fixture, measurements and model selection](docs/benchmarks/gemma-document-extraction/README.md).
 
 The other 17 local builds have a short text extraction or retrieval check.
-Ten of 15 chat routes returned all three requested strings exactly. Both
+Twelve of 15 chat routes returned all three requested strings exactly after
+the gateway's Nemotron answer handling was corrected. Both
 embedding routes ranked the labeled passage first for every query. A model
 that passes a text check still needs an image evaluation before it can be
 selected for invoice extraction.
 [Per-route measurements, prompts and criteria](docs/benchmarks/local-route-checks/README.md).
+[Rerun of the six failed workloads](docs/benchmarks/failed-workloads-2026-12-01/README.md).
 
 To publish another evaluation, save its scored output under `docs/benchmarks/`
 and add a dated entry to `src/inference_engine/model_evaluations.json` with
