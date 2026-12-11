@@ -191,6 +191,23 @@ def test_legacy_max_tokens_still_honoured() -> None:
     assert _params_from_request(req).max_tokens == 128
 
 
+# --- think ------------------------------------------------------------------
+
+
+def test_think_reaches_generation_params() -> None:
+    """A caller can ask a reasoning model to answer without thinking."""
+    req = ChatCompletionRequest.model_validate(
+        {"model": "m", "messages": [{"role": "user", "content": "hi"}], "think": False}
+    )
+    assert _params_from_request(req).think is False
+
+
+def test_think_omitted_keeps_the_model_default() -> None:
+    req = ChatCompletionRequest(model="m", messages=[ChatMessage(role="user", content="hi")])
+    assert req.think is None
+    assert _params_from_request(req).think is None
+
+
 # --- structured outputs ------------------------------------------------------
 
 _SDK_SCHEMA = {
